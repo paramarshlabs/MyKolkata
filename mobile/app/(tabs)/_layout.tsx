@@ -18,6 +18,7 @@ export default function TabsLayout() {
       <Tabs.Screen name="pujo" options={{ title: 'Pujo', tabBarIcon: icon('flame') }} />
       <Tabs.Screen name="places" options={{ title: 'Places', tabBarIcon: icon('restaurant') }} />
       <Tabs.Screen name="near-you" options={{ title: 'Near you', tabBarIcon: icon('navigate') }} />
+      <Tabs.Screen name="community" options={{ title: 'Community', tabBarIcon: icon('chatbubbles') }} />
       <Tabs.Screen name="profile" options={{ title: 'Profile', tabBarIcon: icon('person') }} />
     </Tabs>
   )
