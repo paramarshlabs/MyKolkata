@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { loginPath } from '@/lib/returnTo'
 import { needsSignIn } from '@/lib/signedIn'
+import { applyCors, corsPreflight } from '@/lib/cors'
 import { updateSession } from '@/lib/supabase/proxy'
 
 /*
@@ -18,7 +19,12 @@ import { updateSession } from '@/lib/supabase/proxy'
  * personal.
  */
 export async function proxy(request: NextRequest) {
+  /* the mobile app and its web build call /api cross-origin (lib/cors.ts) */
+  const isApi = request.nextUrl.pathname.startsWith('/api/')
+  if (isApi && request.method === 'OPTIONS') return corsPreflight(request)
+
   const { response, userId } = await updateSession(request)
+  if (isApi) return applyCors(request, response)
   if (userId || !needsSignIn(request.nextUrl.pathname)) return response
 
   const login = new URL(loginPath(request.nextUrl.pathname + request.nextUrl.search), request.url)

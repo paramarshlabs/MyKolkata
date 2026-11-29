@@ -1,4 +1,5 @@
 import 'server-only'
+import { headers } from 'next/headers'
 import { redirect } from 'next/navigation'
 import { loginPath } from '@/lib/returnTo'
 import { createClient } from '@/lib/supabase/server'
@@ -15,7 +16,12 @@ import { createClient } from '@/lib/supabase/server'
 /* Route handlers: the caller answers 401 itself rather than redirecting a fetch. */
 export async function currentUserId(): Promise<string | null> {
   const supabase = await createClient()
-  const { data, error } = await supabase.auth.getClaims()
+  /* The mobile app has no cookie: it sends its Supabase access token as
+     `Authorization: Bearer <jwt>`. It is verified the same way (signature,
+     expiry, issuer) and never trusted just for being present. */
+  const header = (await headers()).get('authorization')
+  const bearer = header && /^Bearer\s+(\S+)$/i.exec(header)?.[1]
+  const { data, error } = bearer ? await supabase.auth.getClaims(bearer) : await supabase.auth.getClaims()
   if (error || !data?.claims.sub) return null
   return data.claims.sub
 }
