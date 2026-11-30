@@ -6,6 +6,8 @@ MyKolkata is a production-ready application for exploring Kolkata, sponsored by 
 
 ### Download mobile app [here.](https://expo.dev/accounts/paramarsh/projects/my-kolkata/builds/63391f61-6cf2-4606-acff-14798ae43a9e)
 
+### Download web mobile app [here.](https://mykolkata.life)
+
 ## What's in the repo
 
 
