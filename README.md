@@ -4,6 +4,8 @@ MyKolkata is a production-ready application for exploring Kolkata, sponsored by 
 
 <img width="1920" height="1080" alt="Coordination of agents" src="https://github.com/user-attachments/assets/1774a71c-ffcc-4927-a2dd-af6308bde718" />
 
+### Download mobile app [here.](https://expo.dev/accounts/paramarsh/projects/my-kolkata/builds/63391f61-6cf2-4606-acff-14798ae43a9e)
+
 ## What's in the repo
 
 
