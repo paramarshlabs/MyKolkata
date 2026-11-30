@@ -6,12 +6,14 @@ MyKolkata is a production-ready application for exploring Kolkata, sponsored by 
 
 ## What's in the repo
 
-| Path | What it is |
-|---|---|
-| [`web/`](web/) | The Next.js web app **and the backend**: every API route lives in `web/app/api/`. Deployed to Vercel at https://mykolkata.vercel.app. |
+
+| Path                 | What it is                                                                                                                                                                                               |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`web/`](web/)       | The Next.js web app **and the backend**: every API route lives in `web/app/api/`. Deployed to Vercel at [https://mykolkata.vercel.app](https://mykolkata.vercel.app).                                    |
 | [`mobile/`](mobile/) | The Expo (React Native) app for Android and iOS. It's a client of the same backend: it calls the web's `/api` routes and signs in with the same Supabase project. Its UI mirrors the web at phone width. |
-| [`docs/`](docs/) | Product and design docs — [`docs/DESIGN.md`](docs/DESIGN.md) is the brand spec. |
-| [`db/`](db/) | Data files. |
+| [`docs/`](docs/)     | Product and design docs — [`docs/DESIGN.md`](docs/DESIGN.md) is the brand spec.                                                                                                                          |
+| [`db/`](db/)         | Data files.                                                                                                                                                                                              |
+
 
 Features are built for both clients unless stated otherwise — see [`AGENTS.md`](AGENTS.md).
 
@@ -43,17 +45,19 @@ npm start
 
 Run these from `web/`:
 
-| Command | Description |
-|---|---|
-| `npm run dev` | Start the development server |
-| `npm run build` | Generate the Prisma client and create a production build |
-| `npm start` | Serve the production build |
-| `npm test` | Run the test suite (`web/tests/*.test.mjs`) |
-| `npm run lint` | Lint with ESLint |
-| `npm run db:push` | Push the Prisma schema to the database |
-| `npm run db:seed` | Seed the catalogue tables |
-| `npm run live:refresh` | Refresh the live feeds behind Home |
-| `npm run pujo:check` | Check the pujo data |
+
+| Command                | Description                                              |
+| ---------------------- | -------------------------------------------------------- |
+| `npm run dev`          | Start the development server                             |
+| `npm run build`        | Generate the Prisma client and create a production build |
+| `npm start`            | Serve the production build                               |
+| `npm test`             | Run the test suite (`web/tests/*.test.mjs`)              |
+| `npm run lint`         | Lint with ESLint                                         |
+| `npm run db:push`      | Push the Prisma schema to the database                   |
+| `npm run db:seed`      | Seed the catalogue tables                                |
+| `npm run live:refresh` | Refresh the live feeds behind Home                       |
+| `npm run pujo:check`   | Check the pujo data                                      |
+
 
 ## Mobile
 
@@ -81,17 +85,6 @@ EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<your publishable key>
 
 - `EXPO_PUBLIC_API_URL` is the web app's base URL, **without** `/api` (the app adds it). Use the deployed URL, or your own web dev server (below).
 - Only public values go here: everything prefixed `EXPO_PUBLIC_` is shipped inside the app. Never put the Supabase secret/service-role key or `DATABASE_URL` in it.
-
-### Sign-in (Supabase)
-
-In the Supabase dashboard → Authentication → URL Configuration → Redirect URLs, add:
-
-```text
-mykolkata://auth/callback
-exp://<your-LAN-IP>:8081/--/auth/callback
-```
-
-The first is for installed builds; the second is for Expo Go during development (use the address Expo prints when it starts).
 
 ### Run it on your phone
 
