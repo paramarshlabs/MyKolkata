@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>My Kolkata — the city, in your pocket</title>
+<meta name="description" content="Every pujo on one map, the city's news and adda, the nine Pujo personalities and the Ashtami date. My Kolkata for Android." />
+<meta name="theme-color" content="#0d1012" />
+<link rel="icon" type="image/png" href="assets/img/micon.png" />
+<link rel="preload" href="assets/fonts/clear-sans-display.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/fonts/clear-sans-text.woff2" as="font" type="font/woff2" crossorigin />
+<style>
+/*
+ * My Kolkata — landing page. Spec: docs/DESIGN.md (tokens §13, type §4,
+ * crimson budget §3.5, yellow budget §3.7, bands §8, components §9, motion §11).
+ * Clear Sans ships Regular only: hierarchy is size, tracking and colour — never weight.
+ */
+@font-face { font-family: 'Clear Sans Display'; src: url('assets/fonts/clear-sans-display.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Clear Sans Text'; src: url('assets/fonts/clear-sans-text.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Noto Sans Bengali'; src: url('assets/fonts/noto-sans-bengali.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62.5% 100%; font-display: swap; unicode-range: U+0964-0965, U+0980-09FF, U+200C-200D, U+20B9, U+25CC; }
+
+:root {
+  --mk-obsidian: #0d1012; --mk-ink: #141819; --mk-slate: #1c2225;
+  --mk-bordeaux: #3f0d12; --mk-bordeaux-deep: #260a0e; --mk-crimson-depth: #710014;
+  --mk-ruby: #98111e; --mk-crimson: #d72638; --mk-taxi: #f2b33d;
+  --mk-ash: #afa2a0; --mk-pearl: #f2f1ed; --mk-white: #fcfbf8; --mk-blush: #fbe4e3;
+  --mk-monsoon: #132a2e;
+  --mk-display: 'Clear Sans Display', 'Noto Sans Bengali', system-ui, sans-serif;
+  --mk-text: 'Clear Sans Text', 'Noto Sans Bengali', system-ui, sans-serif;
+  --mk-bengali: 'Noto Sans Bengali', system-ui, sans-serif;
+  --mk-edge: clamp(20px, 6vw, 80px);
+  --mk-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --mk-ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --mk-shadow-card: 0 18px 40px -20px rgba(0, 0, 0, 0.85);
+  --mk-shadow-panel: 0 28px 64px -24px rgba(0, 0, 0, 0.9);
+  --band: clamp(64px, 10vw, 128px);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { color-scheme: dark; background: var(--mk-obsidian); -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  margin: 0; min-height: 100svh; overflow-x: hidden;
+  /* the house ground (§3.2): a ruby breath top-right, monsoon in the shadows */
+  background:
+    radial-gradient(1100px 560px at 78% 6%, rgba(152, 17, 30, 0.13), transparent 62%),
+    radial-gradient(900px 520px at 6% 40%, rgba(19, 42, 46, 0.45), transparent 62%),
+    linear-gradient(180deg, #0d1012 0%, #0a0d0e 100%);
+  color: var(--mk-pearl); font-family: var(--mk-text); font-size: 16px; line-height: 1.65; letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+}
+img { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+b, strong { font-weight: 400; }
+[lang="bn"] { font-family: var(--mk-bengali); letter-spacing: 0; }
+:focus-visible { outline: 2px solid var(--mk-crimson); outline-offset: 2px; }
+::selection { background: rgba(215, 38, 56, 0.4); color: var(--mk-white); }
+.wrap { width: 100%; max-width: calc(1440px + 2 * var(--mk-edge)); margin: 0 auto; padding: 0 var(--mk-edge); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------------------------------------------------------------- type -- */
+.title { font-family: var(--mk-display); font-weight: 400; color: var(--mk-white); font-size: clamp(52px, 8.2vw, 124px); line-height: 0.92; letter-spacing: -0.045em; margin: 0; }
+.display { font-family: var(--mk-display); font-weight: 400; color: var(--mk-white); font-size: clamp(36px, 6.4vw, 72px); line-height: 1; letter-spacing: -0.035em; margin: 0; }
+.h3 { font-family: var(--mk-display); font-weight: 400; color: var(--mk-white); font-size: clamp(20px, 2.6vw, 26px); line-height: 1.2; letter-spacing: -0.01em; margin: 0; }
+.lede { font-size: clamp(16px, 2vw, 19px); line-height: 1.65; color: var(--mk-pearl); margin: 0; max-width: 46ch; }
+.caption { font-size: 14px; line-height: 1.5; letter-spacing: 0.015em; color: var(--mk-ash); margin: 0; }
+.bn-line { font-family: var(--mk-bengali); font-variation-settings: 'wght' 500; line-height: 1.5; letter-spacing: 0; color: var(--mk-ash); margin: 0; }
+
+/* ------------------------------------------------------------- buttons -- */
+/* §9.1: primary crimson with an arrow that moves; the button never scales */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px;
+  padding: 12px 24px; border-radius: 8px; border: 1px solid transparent; cursor: pointer; white-space: nowrap;
+  font-family: var(--mk-text); font-size: 16px; letter-spacing: 0.01em; line-height: 1.2;
+  transition: background-color 200ms var(--mk-ease-in-out), border-color 200ms var(--mk-ease-in-out);
+}
+.btn--primary { background: var(--mk-crimson); color: var(--mk-white); }
+.btn--primary:hover { background: var(--mk-ruby); }
+.btn--secondary { background: transparent; border-color: rgba(242, 241, 237, 0.22); color: var(--mk-pearl); }
+.btn--secondary:hover { border-color: rgba(242, 241, 237, 0.45); background: rgba(242, 241, 237, 0.04); }
+.btn .arrow { transition: transform 200ms var(--mk-ease-in-out); }
+.btn:hover .arrow { transform: translateX(4px); }
+.btn svg { width: 18px; height: 18px; flex: none; }
+
+/* ---------------------------------------------------------- navigation -- */
+/* §9.4: floating glass — saturate() lets colour bleed through, the inset edge is the lit pane */
+.nav {
+  position: fixed; z-index: 50; top: clamp(10px, 1.5vw, 18px); left: clamp(12px, 3vw, 40px); right: clamp(12px, 3vw, 40px);
+  display: flex; align-items: center; gap: 24px; height: 64px; padding: 0 10px 0 16px; border-radius: 18px;
+  background: linear-gradient(180deg, rgba(36, 43, 47, 0.52), rgba(13, 16, 18, 0.34));
+  -webkit-backdrop-filter: blur(26px) saturate(180%); backdrop-filter: blur(26px) saturate(180%);
+  border: 1px solid rgba(242, 241, 237, 0.13);
+  box-shadow: 0 20px 44px -22px rgba(0, 0, 0, 0.9), inset 0 1px 0 rgba(242, 241, 237, 0.16);
+  transition: background 320ms var(--mk-ease-in-out), border-color 320ms var(--mk-ease-in-out);
+}
+.nav.is-scrolled { background: linear-gradient(180deg, rgba(36, 43, 47, 0.82), rgba(13, 16, 18, 0.72)); border-color: rgba(242, 241, 237, 0.2); }
+.lockup { display: flex; align-items: center; gap: 10px; flex: none; }
+.lockup img { width: 34px; height: 34px; border-radius: 50%; }
+.lockup-latin { display: block; font-family: var(--mk-display); font-size: 13px; letter-spacing: 0.18em; color: var(--mk-white); line-height: 1.1; }
+.lockup-bn { display: block; font-family: var(--mk-bengali); font-size: 11px; font-variation-settings: 'wght' 500; color: var(--mk-ash); line-height: 1.4; margin-top: 2px; }
+.nav-links { display: flex; gap: 32px; margin: 0 auto; }
+.nav-links a { position: relative; font-size: 14.5px; color: var(--mk-ash); padding: 8px 0; transition: color 120ms var(--mk-ease-in-out); }
+.nav-links a::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 14px; height: 2px; margin-left: -7px; background: var(--mk-crimson); transform: scaleX(0); transition: transform 200ms var(--mk-ease-out); }
+.nav-links a:hover { color: var(--mk-white); }
+.nav-links a:hover::after { transform: scaleX(1); }
+.nav .btn { margin-left: auto; padding: 10px 18px; font-size: 15px; }
+.nav-links + .btn { margin-left: 0; }
+.short { display: none; }
+@media (max-width: 899px) { .nav-links { display: none; } }
+@media (max-width: 520px) {
+  .nav { height: 58px; gap: 12px; }
+  .nav .btn { padding: 9px 14px; font-size: 14px; }
+  .long { display: none; } .short { display: inline; }
+}
+
+/* --------------------------------------------------------------- hero -- */
+.hero { position: relative; overflow-x: clip; padding-top: calc(64px + clamp(32px, 4.5vw, 64px)); padding-bottom: var(--band); overflow: hidden; }
+.hero-line { display: block; }
+.hero-line--2 { text-align: right; margin-top: clamp(2px, 0.6vw, 10px); }
+.hero-bn { margin-top: clamp(16px, 2vw, 24px); font-size: clamp(18px, 2.2vw, 24px); }
+.hero-grid { display: grid; grid-template-columns: 1fr minmax(320px, 1.35fr) 1fr; align-items: center; gap: clamp(24px, 3vw, 48px); margin-top: clamp(8px, 1.5vw, 20px); }
+.hero-left, .hero-right { display: flex; flex-direction: column; gap: 24px; }
+.hero-right { align-self: end; padding-bottom: clamp(24px, 6vw, 96px); }
+.hero-left { align-self: start; padding-top: clamp(16px, 4vw, 64px); }
+.faces { display: flex; align-items: center; }
+.faces img { width: 46px; height: 46px; border-radius: 999px; object-fit: cover; border: 2px solid var(--mk-obsidian); margin-left: -12px; filter: saturate(1.06) contrast(1.1); }
+.faces img:first-child { margin-left: 0; }
+.faces span { margin-left: -12px; width: 46px; height: 46px; border-radius: 999px; border: 2px solid var(--mk-obsidian); background: var(--mk-slate); display: grid; place-items: center; font-family: var(--mk-display); font-size: 13px; color: var(--mk-white); }
+.stat-number { margin: 0; font-family: var(--mk-display); font-size: clamp(36px, 4vw, 52px); line-height: 1; letter-spacing: -0.03em; color: var(--mk-white); font-variant-numeric: tabular-nums; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+/* the stage: a phone between a dhak and lotuses, on a bordeaux breath */
+.stage { position: relative; display: grid; place-items: center; min-height: clamp(440px, 42vw, 600px); }
+.stage::before { content: ''; position: absolute; inset: 6% -10% 0; background: radial-gradient(closest-side, rgba(113, 0, 20, 0.3), transparent 72%); }
+.stage .cut { position: absolute; filter: drop-shadow(0 24px 40px rgba(0, 0, 0, 0.6)); pointer-events: none; }
+.stage .cut--dhak { width: 48%; left: -14%; bottom: 6%; z-index: 2; }
+.stage .cut--lotus { width: 44%; right: -16%; top: 2%; }
+.stage .cut--lotus-small { width: 30%; right: 0; bottom: 2%; }
+
+/* §8.5: the hero card radius is 28px; a phone is a device, so it gets its own */
+.phone {
+  position: relative; z-index: 1; width: clamp(220px, 19vw, 272px); aspect-ratio: 9 / 19.5; padding: 10px;
+  border-radius: 46px; background: linear-gradient(160deg, #262d31, #0b0e0f 60%);
+  box-shadow: 0 0 0 1px rgba(242, 241, 237, 0.14), var(--mk-shadow-panel), 0 40px 90px -30px rgba(19, 42, 46, 0.8);
+}
+.phone::before { content: ''; position: absolute; z-index: 2; top: 20px; left: 50%; width: 30%; height: 22px; margin-left: -15%; border-radius: 999px; background: #050607; }
+/* the screenshots have no status bar: a strip of obsidian stands in for it, under the notch */
+.phone img { width: 100%; height: 100%; object-fit: cover; object-position: top; padding-top: 34px; border-radius: 36px; background: var(--mk-obsidian); }
+
+@media (max-width: 899px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .stage { order: -1; min-height: 0; padding: 24px 0 8px; }
+  .hero-left, .hero-right { padding: 0; align-self: stretch; }
+}
+
+/* the title sequence (§11.3): letterbox bars retract, the title rises 12px. Once. */
+.letterbox { position: fixed; left: 0; right: 0; height: 12vh; background: #050607; z-index: 60; pointer-events: none; transition: transform 900ms var(--mk-ease-in-out); }
+.letterbox--top { top: 0; } .letterbox--bottom { bottom: 0; }
+.is-open .letterbox--top { transform: translateY(-100%); }
+.is-open .letterbox--bottom { transform: translateY(100%); }
+.letterbox.is-gone { display: none; }
+.rise { opacity: 0; transform: translateY(12px); transition: opacity 700ms var(--mk-ease-out) 300ms, transform 700ms var(--mk-ease-out) 300ms; }
+.is-open .rise { opacity: 1; transform: none; }
+
+/* -------------------------------------------------------- band heads -- */
+.band { padding: var(--band) 0; }
+.band-head { display: flex; align-items: center; gap: 16px; }
+.band-head .sprig { width: 15px; height: 38px; flex: none; }
+.band-lede { margin-top: 24px; }
+
+/* ------------------------------------------------- the banner + caption -- */
+/* §9.2 scrim discipline; §9.6 the caption: a tick, two lines, the indent is the device */
+.banner { position: relative; overflow: hidden; aspect-ratio: 2.39 / 1; min-height: 420px; max-height: 760px; display: flex; align-items: flex-end; background: var(--mk-ink); }
+.banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; filter: saturate(0.95) contrast(1.12); }
+.banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13, 16, 18, 0.88) 0%, rgba(13, 16, 18, 0.5) 45%, transparent 78%), linear-gradient(0deg, var(--mk-obsidian) 0%, transparent 40%); }
+.cap { position: relative; z-index: 1; margin: 0 0 clamp(32px, 6vw, 80px); padding-left: 20px; border-left: 3px solid var(--mk-crimson); }
+.cap-1 { font-size: clamp(17px, 2vw, 21px); color: var(--mk-pearl); margin: 0; }
+.cap-2 { font-family: var(--mk-display); font-size: clamp(24px, 3vw, 30px); line-height: 1.25; letter-spacing: -0.01em; color: var(--mk-blush); margin: 4px 0 0 32px; max-width: 22ch; }
+@media (max-width: 767px) { .banner { aspect-ratio: 4 / 5; max-height: none; } }
+
+/* film strip: a row of shots, snapping (§9.3 rows) */
+.strip { scroll-padding-inline: var(--mk-edge); display: grid; grid-auto-flow: column; grid-auto-columns: clamp(200px, 22vw, 300px); gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 12px var(--mk-edge); background: #070909; scrollbar-width: none; }
+.strip::-webkit-scrollbar { display: none; }
+.strip figure { margin: 0; scroll-snap-align: start; aspect-ratio: 4 / 5; overflow: hidden; }
+.strip img { width: 100%; height: 100%; object-fit: cover; filter: saturate(1.06) contrast(1.18) brightness(1.02); }
+
+/* ------------------------------------------------------- content cards -- */
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 48px 24px; margin-top: clamp(40px, 5vw, 64px); }
+.card { display: block; }
+.card-media { position: relative; overflow: hidden; border-radius: 14px; aspect-ratio: 16 / 10; background: var(--mk-ink); box-shadow: var(--mk-shadow-card); transition: transform 220ms var(--mk-ease-out), box-shadow 220ms var(--mk-ease-out); }
+.card-media img { width: 100%; height: 100%; object-fit: cover; filter: saturate(1.06) contrast(1.18) brightness(1.05); transition: transform 220ms var(--mk-ease-in-out); }
+.card-media::after { content: ''; position: absolute; inset: 0; opacity: 0.8; background: linear-gradient(0deg, rgba(10, 13, 14, 0.82), rgba(38, 10, 14, 0.16) 42%, rgba(10, 13, 14, 0) 66%); }
+.card-body { display: flex; gap: 10px; align-items: flex-start; margin-top: 16px; }
+.card-body .sprig { width: 9px; height: 22px; margin-top: 3px; flex: none; }
+.card-title { font-family: var(--mk-display); font-size: 22px; line-height: 1.2; letter-spacing: -0.01em; color: var(--mk-white); margin: 0; transition: transform 220ms var(--mk-ease-in-out); }
+.card-sub { font-size: 13px; letter-spacing: 0.02em; color: var(--mk-ash); margin: 2px 0 0; transition: color 220ms var(--mk-ease-in-out); }
+.card-desc { font-size: 15px; line-height: 1.55; color: var(--mk-pearl); margin: 8px 0 0; }
+.card:hover .card-media { transform: translateY(-4px); box-shadow: 0 30px 58px -24px rgba(0, 0, 0, 1); }
+.card:hover .card-media img { transform: scale(1.05); }
+.card:hover .card-title { transform: translateY(-2px); }
+.card:hover .card-sub { color: var(--mk-taxi); }
+
+/* ------------------------------------------------------- how it works -- */
+.how { position: relative; overflow-x: clip; background: radial-gradient(900px 460px at 84% 0%, rgba(113, 0, 20, 0.26), transparent 62%), var(--mk-bordeaux); border-radius: 28px 28px 0 0; }
+.how-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 6vw, 96px); align-items: center; margin-top: clamp(40px, 5vw, 64px); }
+.steps { display: flex; flex-direction: column; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.step button {
+  display: block; width: 100%; text-align: left; cursor: pointer; padding: 20px 22px; border-radius: 20px;
+  background: transparent; border: 1px solid transparent; color: inherit; font: inherit;
+  transition: background-color 200ms var(--mk-ease-in-out), border-color 200ms var(--mk-ease-in-out);
+}
+.step button[aria-pressed="true"] { background: var(--mk-bordeaux-deep); border-color: rgba(242, 241, 237, 0.12); box-shadow: var(--mk-shadow-card); }
+.step-title { font-family: var(--mk-display); font-size: 22px; line-height: 1.2; color: var(--mk-white); margin: 0; }
+.step-body { font-size: 15px; line-height: 1.6; color: var(--mk-ash); margin: 6px 0 0; }
+.step button:not([aria-pressed="true"]) .step-title { color: var(--mk-pearl); }
+.phones { position: relative; display: flex; justify-content: center; align-items: center; min-height: clamp(420px, 46vw, 640px); }
+.phones .phone { position: absolute; width: clamp(180px, 18vw, 260px); transition: transform 320ms var(--mk-ease-out), opacity 320ms var(--mk-ease-out), filter 320ms var(--mk-ease-out); }
+.phones .phone[data-pos="0"] { transform: translateX(0) scale(1); z-index: 3; }
+.phones .phone[data-pos="1"] { transform: translateX(62%) scale(0.86) rotate(4deg); z-index: 2; filter: brightness(0.6); }
+.phones .phone[data-pos="2"] { transform: translateX(-62%) scale(0.86) rotate(-4deg); z-index: 1; filter: brightness(0.6); }
+@media (max-width: 899px) { .how-grid { grid-template-columns: 1fr; } .phones { order: -1; } }
+
+/* ------------------------------------------------------------ the nine -- */
+/* scroll-padding keeps the snapped first card on the page margin, not the screen edge */
+.nine { scroll-padding-inline: var(--mk-edge); display: grid; grid-auto-flow: column; grid-auto-columns: clamp(240px, 24vw, 320px); gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; margin-top: clamp(40px, 5vw, 64px); padding: 8px var(--mk-edge) 24px; scrollbar-width: thin; scrollbar-color: rgba(242, 241, 237, 0.2) transparent; }
+.arche { scroll-snap-align: start; }
+.arche-media { position: relative; overflow: hidden; border-radius: 14px; aspect-ratio: 4 / 5; box-shadow: var(--mk-shadow-card); background: var(--mk-ink); }
+.arche-media img { width: 100%; height: 100%; object-fit: cover; filter: saturate(1.06) contrast(1.15); transition: transform 220ms var(--mk-ease-in-out); }
+.arche-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 13, 14, 0.88), rgba(38, 10, 14, 0.2) 45%, transparent 70%); }
+.arche:hover .arche-media img { transform: scale(1.05); }
+.arche-name { position: absolute; z-index: 1; left: 20px; right: 20px; bottom: 18px; }
+.arche-name .h3 { font-size: 26px; }
+.arche-name [lang="bn"] { display: block; font-size: 15px; font-variation-settings: 'wght' 600; color: var(--mk-pearl); line-height: 1.5; }
+.arche-line { margin: 14px 0 0; font-size: 15px; color: var(--mk-ash); }
+
+/* ---------------------------------------------------------------- faq -- */
+.faq { max-width: 820px; margin-top: clamp(32px, 4vw, 48px); }
+.faq details { border-bottom: 1px solid rgba(242, 241, 237, 0.12); }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 22px 0; cursor: pointer; list-style: none; font-family: var(--mk-display); font-size: clamp(19px, 2.2vw, 22px); line-height: 1.3; color: var(--mk-white); }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary svg { width: 20px; height: 20px; flex: none; stroke: var(--mk-ash); transition: transform 320ms var(--mk-ease-out); }
+.faq details[open] summary svg { transform: rotate(45deg); }
+.faq summary:hover svg { stroke: var(--mk-taxi); }
+.faq p { margin: 0 0 24px; max-width: 68ch; color: var(--mk-pearl); }
+
+/* ------------------------------------------------------------ closing -- */
+.closing { position: relative; overflow: hidden; background: radial-gradient(760px 460px at 18% 32%, rgba(113, 0, 20, 0.28), transparent 62%), var(--mk-obsidian); }
+/* §6 the ground: the kolka reference sheet at a whisper, if you can describe it it's too strong */
+.closing::before { content: ''; position: absolute; right: -6%; top: 50%; width: min(720px, 70vw); aspect-ratio: 1; transform: translateY(-50%); background: url('assets/img/kolka-reference.webp') center / cover; opacity: 0.05; mix-blend-mode: screen; pointer-events: none; }
+.closing-inner { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
+.closing .medallion { width: clamp(96px, 12vw, 140px); height: auto; }
+.closing [lang="bn"].big { font-size: clamp(30px, 4.4vw, 48px); font-variation-settings: 'wght' 600; color: var(--mk-pearl); line-height: 1.5; margin: 0; }
+
+/* ------------------------------------------------------------- footer -- */
+.laalpaar { display: block; width: 100%; height: 22px; }
+.footer { padding: 48px 0 calc(32px + env(safe-area-inset-bottom)); background: #0a0d0e; }
+.footer-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; }
+.footer-links { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+.footer-links a { font-size: 14px; color: var(--mk-ash); transition: color 120ms var(--mk-ease-in-out); }
+.footer-links a:hover { color: var(--mk-white); }
+.footer small { display: block; margin-top: 32px; font-size: 13px; letter-spacing: 0.02em; color: var(--mk-ash); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .letterbox { display: none; }
+  .rise { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<div class="letterbox letterbox--top" aria-hidden="true"></div>
+<div class="letterbox letterbox--bottom" aria-hidden="true"></div>
+
+<!-- the sprig (§5): a teardrop over two dots — headings and card bullets -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sprig" viewBox="0 0 40 104"><path fill="#d72638" d="M20 4 C13 22 8 34 8 43 C8 51 13 56 20 56 C27 56 32 51 32 43 C32 34 27 22 20 4 Z" /><circle fill="#d72638" cx="20" cy="74" r="5.5" /><circle fill="#d72638" cx="20" cy="92" r="3.5" /></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M5.2 3.1c-.4.3-.7.8-.7 1.4v15c0 .6.3 1.1.7 1.4l8.3-8.9Zm9.8 7.4 2.6-2.8L7.4 2.2c-.3-.2-.7-.2-1 0Zm0 3 -8.6 8.4c.3.2.7.2 1 0l10.2-5.6Zm1.2-1.4 2.9 3.1 2.4-1.3c.9-.5.9-1.9 0-2.4l-2.4-1.3Z" /></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path fill="none" stroke-width="1.75" stroke-linecap="round" d="M12 5v14M5 12h14" /></symbol>
+</svg>
+
+<!-- ============================================================== nav -->
+<header class="nav" id="nav">
+  <a class="lockup" href="#top" aria-label="My Kolkata, home">
+    <img src="assets/img/micon.png" alt="" width="34" height="34" />
+    <span><span class="lockup-latin">MY KOLKATA</span><span class="lockup-bn" lang="bn">আমার কলকাতা</span></span>
+  </a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#inside">The app</a>
+    <a href="#how">How it works</a>
+    <a href="#nine">The nine</a>
+    <a href="#questions">Questions</a>
+  </nav>
+  <a class="btn btn--primary js-play" href="#">
+    <svg aria-hidden="true"><use href="#play" /></svg>
+    <span class="long">Download on Google Play</span><span class="short">Google Play</span>
+  </a>
+</header>
+
+<main id="top">
+  <!-- ============================================================ hero -->
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap">
+      <h1 id="hero-title" class="title rise">
+        <span class="hero-line">Same city.</span>
+        <span class="hero-line hero-line--2">New stories.</span>
+      </h1>
+
+      <div class="hero-grid">
+        <div class="hero-left rise">
+          <p class="lede">Kolkata's guide for every day of the year, and for the five days that matter most.</p>
+          <p class="bn-line hero-bn" lang="bn">আমার শহর, আমার ভালোবাসা</p>
+          <div>
+            <div class="faces" aria-hidden="true">
+              <img src="assets/img/addabaaz.webp" alt="" />
+              <img src="assets/img/shiuli.webp" alt="" />
+              <img src="assets/img/dhunuchi.webp" alt="" />
+              <span>+9</span>
+            </div>
+            <p class="stat-number" style="margin-top:20px">671</p>
+            <p class="caption">pujos on one map, by zone, para and metro.</p>
+          </div>
+        </div>
+
+        <div class="stage">
+          <img class="cut cut--dhak" src="assets/cut/dhak.webp" alt="" />
+          <img class="cut cut--lotus" src="assets/cut/lotus-pair.webp" alt="" />
+          <div class="phone"><img src="assets/screens/home.webp" alt="The My Kolkata app's home screen: The city, this week." /></div>
+        </div>
+
+        <div class="hero-right rise">
+          <p class="lede">The pujo map, the city's news and adda, the nine Pujo personalities and the Ashtami date. In English, and in বাংলা with one tap.</p>
+          <div class="hero-actions">
+            <a class="btn btn--secondary" href="https://mykolkata.vercel.app">Open it in your browser</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================== the banner -->
+  <section class="banner" aria-label="Kaash phool">
+    <img src="assets/img/kaash.webp" alt="Kaash phool bending over still water under a grey autumn sky." loading="lazy" />
+    <div class="wrap">
+      <div class="cap">
+        <p class="cap-1">Happiness is</p>
+        <p class="cap-2">these golden days coming back around.</p>
+      </div>
+    </div>
+  </section>
+  <div class="strip" aria-label="The city">
+    <figure><img src="assets/img/bhaar.webp" alt="Cha poured into clay bhaars on a stall." loading="lazy" /></figure>
+    <figure><img src="assets/img/umbrellas.webp" alt="A street roofed with lit umbrellas at night." loading="lazy" /></figure>
+    <figure><img src="assets/img/dhak-dance.webp" alt="Dhunuchi dancers in front of the protima." loading="lazy" /></figure>
+    <figure><img src="assets/img/thakurdalan.webp" alt="A North Kolkata thakurdalan with its chequered floor." loading="lazy" /></figure>
+    <figure><img src="assets/img/lit-street.webp" alt="Pujo lights strung across a night street." loading="lazy" /></figure>
+    <figure><img src="assets/img/pandal-wall.webp" alt="A pandal wall of painted panels lit at dusk." loading="lazy" /></figure>
+    <figure><img src="assets/img/walk.webp" alt="Two people walking through a lit para at night." loading="lazy" /></figure>
+  </div>
+
+  <!-- ================================================= what's inside -->
+  <section class="band" id="inside" aria-labelledby="inside-title">
+    <div class="wrap">
+      <div class="band-head"><svg class="sprig" aria-hidden="true"><use href="#sprig" /></svg><h2 id="inside-title" class="display">What's inside</h2></div>
+      <p class="lede band-lede">Six things the city asks of you, all in one app.</p>
+      <div class="grid">
+        <article class="card">
+          <div class="card-media"><img src="assets/img/pandal-crown.webp" alt="A pandal crowned with lit arches." loading="lazy" /></div>
+          <div class="card-body"><svg class="sprig" aria-hidden="true"><use href="#sprig" /></svg><div>
+            <h3 class="card-title">Every pujo, mapped</h3><p class="card-sub">671 pandals</p>
+            <p class="card-desc">Search by name, para, pincode or metro station. The famous ones, the para ones, and the route between them.</p>
+          </div></div>
+        </article>
+        <article class="card">
+          <div class="card-media"><img src="assets/img/adda-street.webp" alt="Men at adda on a North Kolkata pavement." loading="lazy" /></div>
+          <div class="card-body"><svg class="sprig" aria-hidden="true"><use href="#sprig" /></svg><div>
+            <h3 class="card-title">The city, this week</h3><p class="card-sub">News, adda and searches</p>
+            <p class="card-desc">The paper, what the paras are talking about, and what Kolkata is searching right now.</p>
+          </div></div>
+        </article>
+        <article class="card">
+          <div class="card-media"><img src="assets/img/protima.webp" alt="The Durga protima with her children." loading="lazy" /></div>
+          <div class="card-body"><svg class="sprig" aria-hidden="true"><use href="#sprig" /></svg><div>
+            <h3 class="card-title">Your Pujo personality</h3><p class="card-sub">Thirteen questions</p>
+            <p class="card-desc">Find which of the nine you are, see your Pujo DNA, and get a plan for the night that fits it.</p>
+          </div></div>
+        </article>
+        <article class="card">
+          <div class="card-media"><img src="assets/img/hands.webp" alt="Two hands in shankha-pola and bangles, holding." loading="lazy" /></div>
+          <div class="card-body"><svg class="sprig" aria-hidden="true"><use href="#sprig" /></svg><div>
+            <h3 class="card-title">Find your Ashtami date</h3><p class="card-sub">For 18 and over</p>
+            <p class="card-desc">Swipe, match, pick a pandal. Someone to go pandal-hopping with on Ashtami night.</p>
+          </div></div>
+        </article>
+        <article class="card">
+          <div class="card-media"><img src="assets/img/mishti.webp" alt="A plate of jilipi on newspaper." loading="lazy" /></div>
+          <div class="card-body"><svg class="sprig" aria-hidden="true"><use href="#sprig" /></svg><div>
+            <h3 class="card-title">Near you</h3><p class="card-sub">Cafés, food, culture</p>
+            <p class="card-desc">What's open around you, on a map or in a list, with hours, directions and a phone number.</p>
+          </div></div>
+        </article>
+        <article class="card">
+          <div class="card-media"><img src="assets/img/para-gate.webp" alt="Crowds under a pandal gate built like a palace." loading="lazy" /></div>
+          <div class="card-body"><svg class="sprig" aria-hidden="true"><use href="#sprig" /></svg><div>
+            <h3 class="card-title">The story wall</h3><p class="card-sub">Twenty-four hours</p>
+            <p class="card-desc">Tell a Kolkata story, read your para's, and let them go after a day.</p>
+          </div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================== how it works -->
+  <section class="band how" id="how" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="band-head"><svg class="sprig" aria-hidden="true"><use href="#sprig" /></svg><h2 id="how-title" class="display">How it works</h2></div>
+      <div class="how-grid">
+        <ol class="steps">
+          <li class="step"><button type="button" aria-pressed="true" data-step="0">
+            <p class="step-title">Sign in with Google</p>
+            <p class="step-body">One tap. Your home opens on the city this week: the news, the adda and the market.</p>
+          </button></li>
+          <li class="step"><button type="button" aria-pressed="false" data-step="1">
+            <p class="step-title">Find your pujo</p>
+            <p class="step-body">The countdown, the calendar, and every pandal on a map. Search by name, para or metro.</p>
+          </button></li>
+          <li class="step"><button type="button" aria-pressed="false" data-step="2">
+            <p class="step-title">Plan the night</p>
+            <p class="step-body">Take the quiz, meet your archetype, and follow the route it draws for you.</p>
+          </button></li>
+        </ol>
+        <div class="phones">
+          <div class="phone" data-pos="0" data-screen="0"><img src="assets/screens/home.webp" alt="Home: the city, this week." loading="lazy" /></div>
+          <div class="phone" data-pos="1" data-screen="1"><img src="assets/screens/pujo.webp" alt="Pujo: the countdown to Mahalaya." loading="lazy" /></div>
+          <div class="phone" data-pos="2" data-screen="2"><img src="assets/screens/personality.webp" alt="The Pujo personality quiz." loading="lazy" /></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================== the nine -->
+  <section class="band" id="nine" aria-labelledby="nine-title">
+    <div class="wrap">
+      <div class="band-head"><svg class="sprig" aria-hidden="true"><use href="#sprig" /></svg><h2 id="nine-title" class="display">The nine</h2></div>
+      <p class="lede band-lede">Nine ways to do Pujo in this city. Everyone is a little of all nine. Which one leads?</p>
+    </div>
+    <div class="nine" id="nine-row"></div>
+  </section>
+
+  <!-- ===================================================== questions -->
+  <section class="band" id="questions" aria-labelledby="faq-title" style="padding-top:0">
+    <div class="wrap">
+      <div class="band-head"><svg class="sprig" aria-hidden="true"><use href="#sprig" /></svg><h2 id="faq-title" class="display">Questions</h2></div>
+      <div class="faq">
+        <details><summary>Is My Kolkata free?<svg aria-hidden="true"><use href="#plus" /></svg></summary>
+          <p>Yes. Everything in the app is free to use.</p></details>
+        <details><summary>Is it on iPhone?<svg aria-hidden="true"><use href="#plus" /></svg></summary>
+          <p>Android comes first, on Google Play. On an iPhone, open <a href="https://mykolkata.vercel.app" style="text-decoration:underline">mykolkata.vercel.app</a> in Safari: it's the same city, the same account.</p></details>
+        <details><summary>Do I need an account?<svg aria-hidden="true"><use href="#plus" /></svg></summary>
+          <p>You sign in with Google. Your quiz answers stay on your phone; signed in, your result follows you to the web too.</p></details>
+        <details><summary>Can I read it in Bengali?<svg aria-hidden="true"><use href="#plus" /></svg></summary>
+          <p>Tap <span lang="bn">ব</span> at the top of any screen. Tap <span>A</span> to come back to English.</p></details>
+        <details><summary>Who can use the Ashtami date?<svg aria-hidden="true"><use href="#plus" /></svg></summary>
+          <p>Anyone 18 or over. You can report, block or unmatch anyone from their card or your chat, and delete your profile whenever you like.</p></details>
+        <details><summary>Where do I tell you something's wrong?<svg aria-hidden="true"><use href="#plus" /></svg></summary>
+          <p>Write to us on <a href="https://www.instagram.com/mykolkata._/" style="text-decoration:underline">Instagram</a>. Name the pandal, the screen or the place, and we'll fix it.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================= closing -->
+  <section class="band closing" aria-labelledby="closing-title">
+    <div class="wrap closing-inner">
+      <svg class="medallion" id="medallion" viewBox="0 0 240 240" aria-hidden="true"></svg>
+      <p class="big" lang="bn">পুজোয় বাড়ি ফিরছ তো?</p>
+      <h2 id="closing-title" class="display">Welcome home.</h2>
+      <a class="btn btn--secondary js-play" href="#"><svg aria-hidden="true"><use href="#play" /></svg>Get it on Google Play</a>
+    </div>
+  </section>
+</main>
+
+<!-- laal-paar (§6): a Pearl ground, two Ruby rules, a row of small arches. Once, as an edge. -->
+<svg class="laalpaar" aria-hidden="true">
+  <defs><pattern id="lp" width="18" height="22" patternUnits="userSpaceOnUse"><path d="M4 15 q0 -7 5 -7 t5 7" fill="none" stroke="#98111e" stroke-width="1.2" /></pattern></defs>
+  <rect width="100%" height="22" fill="#f2f1ed" /><rect width="100%" height="22" fill="url(#lp)" />
+  <rect width="100%" height="1.6" y="3" fill="#98111e" /><rect width="100%" height="1.6" y="17.4" fill="#98111e" />
+</svg>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-row">
+      <a class="lockup" href="#top">
+        <img src="assets/img/micon.png" alt="" width="34" height="34" />
+        <span><span class="lockup-latin">MY KOLKATA</span><span class="lockup-bn" lang="bn">আমার কলকাতা</span></span>
+      </a>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="https://mykolkata.vercel.app">Web app</a>
+        <a href="https://www.instagram.com/mykolkata._/">Instagram</a>
+        <a href="https://mykolkata.vercel.app/privacy">Privacy</a>
+        <a href="https://mykolkata.vercel.app/terms">Terms</a>
+      </nav>
+    </div>
+    <small>© <span id="year">2026</span> Paramarsh Labs</small>
+  </div>
+</footer>
+
+<script>
+/* The Play Store listing: the app's package id (mobile/app.json). */
+const PLAY_URL = 'https://play.google.com/store/apps/details?id=in.paramarshlabs.mykolkata'
+document.querySelectorAll('.js-play').forEach((a) => { a.href = PLAY_URL; a.rel = 'noopener' })
+document.getElementById('year').textContent = new Date().getFullYear()
+
+/* §11.3 the one unrequested motion: the letterbox retracts and the title rises, once */
+requestAnimationFrame(() => requestAnimationFrame(() => document.body.classList.add('is-open')))
+/* then the bars leave the page for good (a timer, since transitionend isn't guaranteed to fire) */
+setTimeout(() => document.querySelectorAll('.letterbox').forEach((bar) => bar.classList.add('is-gone')), 1200)
+
+/* §9.4 after 80px the glass deepens */
+const nav = document.getElementById('nav')
+const onScroll = () => nav.classList.toggle('is-scrolled', scrollY > 80)
+addEventListener('scroll', onScroll, { passive: true }); onScroll()
+
+/* how it works: the chosen step brings its screen forward */
+const steps = [...document.querySelectorAll('.step button')]
+const phones = [...document.querySelectorAll('.phones .phone')]
+steps.forEach((step) => step.addEventListener('click', () => {
+  const n = Number(step.dataset.step)
+  steps.forEach((s) => s.setAttribute('aria-pressed', String(s === step)))
+  phones.forEach((p) => { p.dataset.pos = String((Number(p.dataset.screen) - n + 3) % 3) })
+}))
+
+/* the nine (docs/pictures, names from the personality model) */
+const NINE = [
+  ['night_owl', 'Night Owl', 'রাতজাগা', 'Pujo starts after midnight.'],
+  ['pandal_hunter', 'Pandal Hunter', 'প্যান্ডেল শিকারি', 'Every pandal. On purpose.'],
+  ['para_kid', 'Para Kid', 'পাড়াতুতো', 'Every road leads back to the para.'],
+  ['pujo_romantic', 'Pujo Romantic', 'মনকেমন', "Pujo is a love story. You're in it."],
+  ['pet_pujari', 'Pet Pujari', 'পেটপুজারি', 'Thakur dekha is the excuse.'],
+  ['art_kid', 'Art Kid', 'থিম-পাগল', 'Every pandal is a gallery if you look long enough.'],
+  ['addabaaz', 'Addabaaz', 'আড্ডাবাজ', 'The pandal is just the venue.'],
+  ['dhunuchi', 'Dhunuchi', 'ধুনুচি', 'When the dhaak starts, so do you.'],
+  ['shiuli', 'Shiuli', 'শিউলি', 'Pujo is a morning thing.'],
+]
+document.getElementById('nine-row').innerHTML = NINE.map(([id, name, bn, line]) => `
+  <article class="arche">
+    <div class="arche-media">
+      <img src="assets/img/${id}.webp" alt="" />
+      <div class="arche-name"><h3 class="h3">${name}</h3><span lang="bn">${bn}</span></div>
+    </div>
+    <p class="arche-line">${line}</p>
+  </article>`).join('')
+
+/* §5 the medallion — filled, Pearl body, the one Crimson disc. Same geometry as web/components/brand/kolka.tsx */
+const petal = (L, w) => `M0 0 C${-w} ${-0.34 * L} ${-w} ${-0.72 * L} 0 ${-L} C${w} ${-0.72 * L} ${w} ${-0.34 * L} 0 0 Z`
+const P = '#f2f1ed'
+const petals = [[0, 58, 10], [34, 44, 9], [-34, 44, 9], [66, 34, 7.5], [-66, 34, 7.5], [180, 48, 10], [143, 38, 8], [-143, 38, 8], [110, 30, 7], [-110, 30, 7]]
+  .map(([a, L, w]) => `<g transform="rotate(${a} 120 116) translate(120 91)"><path d="${petal(L, w)}" fill="${P}"/></g>`).join('')
+const leaves = [[170, 136, 200, 30, 7.5], [192, 144, 218, 28, 7], [212, 138, 236, 26, 6.5]]
+  .map(([x, y, r, L, w]) => `<g transform="rotate(${r} ${x} ${y}) translate(${x} ${y})"><path d="${petal(L, w)}" fill="${P}"/></g>`).join('')
+const volute = `<path fill="none" stroke="${P}" stroke-width="4.5" stroke-linecap="round" d="M160 128 C182 140 202 140 213 128 C224 116 220 99 206 98 C195 97 189 107 196 113 C203 119 211 113 209 106"/><circle cx="205" cy="107" r="4.5" fill="${P}"/><path fill="none" stroke="${P}" stroke-width="3.5" stroke-linecap="round" d="M215 118 C226 112 233 100 233 88"/><circle cx="233" cy="82" r="6.5" fill="${P}"/>${leaves}`
+const dots = [[120, 20, 6], [120, 5, 4], [120, 204, 6], [120, 221, 4]].map(([cx, cy, r]) => `<circle cx="${cx}" cy="${cy}" r="${r}" fill="${P}"/>`).join('')
+document.getElementById('medallion').innerHTML = `${petals}<g>${volute}</g><g transform="translate(240 0) scale(-1 1)">${volute}</g>${dots}<circle cx="120" cy="116" r="25" fill="#d72638"/>`
+</script>
+</body>
+</html>
