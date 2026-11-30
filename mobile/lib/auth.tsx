@@ -16,6 +16,25 @@ type AuthState = {
 
 const Ctx = createContext<AuthState | null>(null)
 
+/*
+ * On Android the OAuth redirect (mykolkata://auth/callback?code=...) reaches the
+ * app twice: as the result of openAuthSessionAsync and as a deep link that
+ * Expo Router opens at app/auth/callback. A PKCE code can be exchanged only
+ * once, so both paths share this single in-flight exchange per code.
+ */
+const exchanges = new Map<string, Promise<string | null>>()
+
+export function completeSignIn(code: string): Promise<string | null> {
+  let pending = exchanges.get(code)
+  if (!pending) {
+    pending = supabase.auth
+      .exchangeCodeForSession(code)
+      .then(({ error }) => (error ? 'That sign-in did not go through. Try again.' : null))
+    exchanges.set(code, pending)
+  }
+  return pending
+}
+
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null)
   const [loading, setLoading] = useState(true)
@@ -47,12 +66,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (error || !data.url) return error?.message ?? 'Could not start Google sign-in.'
 
     const result = await WebBrowser.openAuthSessionAsync(data.url, redirectTo)
-    if (result.type !== 'success') return null /* cancelled */
+    /* cancelled, or (Android) dismissed because the deep link took over: app/auth/callback finishes it */
+    if (result.type !== 'success') return null
 
     const code = new URL(result.url).searchParams.get('code')
     if (!code) return 'That sign-in did not go through. Try again.'
-    const exchanged = await supabase.auth.exchangeCodeForSession(code)
-    return exchanged.error ? 'That sign-in did not go through. Try again.' : null
+    return completeSignIn(code)
   }, [])
 
   const signOut = useCallback(async () => {

@@ -1,73 +1,155 @@
-import { useRouter } from 'expo-router'
 import { Image } from 'expo-image'
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native'
-import { SafeAreaView } from 'react-native-safe-area-context'
-import { Button, Failure, Loading, Screen, Title } from '../../components/ui'
-import { useApi } from '../../components/useApi'
+import { useState } from 'react'
+import { StyleSheet, View } from 'react-native'
+import { ProfilePujo } from '../../components/profile/ProfilePujo'
+import { ownPhotoKey, pickAndUploadPhoto, resetPhoto } from '../../components/profile/photo'
+import { Rosette } from '../../components/profile/Sigil'
+import { Sprig } from '../../components/kit/brand'
+import { Btn } from '../../components/kit/controls'
+import { T } from '../../components/kit/T'
+import { Page } from '../../components/shell/Page'
 import { useAuth } from '../../lib/auth'
-import { colors } from '../../lib/theme'
+import { API_URL } from '../../lib/env'
+import { colors, edge, fonts, shadow } from '../../lib/theme'
 
-/* GET /api/ashtami-date/me needs the Bearer token, so it doubles as the proof the server accepts the app's session. */
+/*
+ * Who you are here, and the account underneath — the twin of
+ * frontend/app/(main)/profile/ProfileClient.tsx (styles/Profile.module.css at
+ * phone width). Reached from the account menu; the session is the account.
+ */
+
+const DAY = 1000 * 60 * 60 * 24
+
 export default function Profile() {
-  const router = useRouter()
   const { session, signOut } = useAuth()
-  const meta = session?.user.user_metadata ?? {}
-  const { data, error, loading, reload } = useApi<{ profile: { complete?: boolean } | null }>('/ashtami-date/me')
+  const [now] = useState(() => Date.now())
+  const [busy, setBusy] = useState(false)
+  const [photoNote, setPhotoNote] = useState<string | null>(null)
+
+  const user = session?.user
+  const meta = (user?.user_metadata ?? {}) as Record<string, string | undefined>
+  const fullName = meta.full_name || meta.name || null
+  const email = user?.email ?? null
+  const own = ownPhotoKey(user?.app_metadata?.photo)
+  /* their own photo comes through the API with the bearer token; Google's straight from Google */
+  const photo = own && API_URL
+    ? { uri: `${API_URL}/api/profile/photo?v=${encodeURIComponent(own.replace(/\.jpg$/, ''))}`, headers: { Authorization: `Bearer ${session?.access_token ?? ''}` } }
+    : meta.avatar_url || meta.picture ? { uri: (meta.avatar_url || meta.picture)! } : null
+  const daysWithUs = user?.created_at ? Math.floor((now - new Date(user.created_at).getTime()) / DAY) : 0
+
+  async function changePhoto(action: () => Promise<boolean | void>, done: string) {
+    setBusy(true)
+    setPhotoNote(null)
+    try {
+      if ((await action()) !== false) setPhotoNote(done)
+    } catch (e) {
+      setPhotoNote(e instanceof Error ? e.message : 'That didn’t go through. Try again.')
+    } finally {
+      setBusy(false)
+    }
+  }
 
   return (
-    <Screen>
-      <SafeAreaView style={{ flex: 1 }} edges={['top']}>
-        <Title>Profile</Title>
-        <ScrollView>
-          <View style={styles.row}>
-            {meta.avatar_url ? <Image source={{ uri: meta.avatar_url }} style={styles.avatar} /> : null}
-            <View>
-              <Text style={styles.name}>{meta.full_name ?? meta.name ?? 'You'}</Text>
-              <Text style={styles.muted}>{session?.user.email}</Text>
+    <Page>
+      <View style={{ paddingHorizontal: edge }}>
+        <View style={s.photo}>
+          <View style={s.avatar}>
+            {photo
+              ? <Image source={photo} style={StyleSheet.absoluteFill} contentFit="cover" accessibilityLabel={fullName ? `${fullName}'s profile photo` : 'Your profile photo'} />
+              : <Rosette height={72} />}
+          </View>
+          <View style={s.photoActions}>
+            <Btn kind="secondary" small label={busy ? 'Saving…' : 'Change photo'} disabled={busy}
+              onPress={() => void changePhoto(pickAndUploadPhoto, 'New photo in. It goes on your Pujo card too.')} />
+            {own ? (
+              <Btn kind="text" label="Use Google photo" disabled={busy}
+                onPress={() => void changePhoto(resetPhoto, 'Back to your Google photo.')} />
+            ) : null}
+          </View>
+          {photoNote ? <T variant="meta" style={{ textAlign: 'center' }} accessibilityRole="alert">{photoNote}</T> : null}
+        </View>
+
+        <View style={{ marginTop: 24 }}>
+          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
+            <Sprig size={40} />
+            {fullName ? <T variant="h1" noBn style={{ flex: 1 }}>{fullName}</T> : <T variant="h1" style={{ flex: 1 }}>Your profile</T>}
+          </View>
+          <T variant="bodyLg" noBn={!!email} color={colors.ash} style={{ marginTop: 8 }}>{email || 'Kolkata explorer'}</T>
+          <View style={s.tags}>
+            {user?.email_confirmed_at ? <Tag>Email verified</Tag> : null}
+            <Tag>Kolkata explorer</Tag>
+          </View>
+        </View>
+
+        <View style={s.stats}>
+          <Stat label="Days with us" value={String(daysWithUs)} />
+          <Stat label="Ways to reach you" value={email ? '1' : '0'} />
+          <Stat label="Account" value="Active" />
+        </View>
+
+        <ProfilePujo />
+
+        <View style={s.manage}>
+          <T variant="h2">Your account</T>
+          <T variant="body" color={colors.ash} style={{ marginTop: 12 }}>
+            Your name comes from your Google account. So does your photo, until you put up one of your own above. Either way, it goes on the Pujo card you share.
+          </T>
+          <View style={s.account}>
+            <View style={s.rows}>
+              <View style={s.row}>
+                <T variant="meta" style={s.rowLabel}>Signed in with</T>
+                <T variant="body" noBn style={{ flex: 1 }}>Google</T>
+              </View>
+              {email ? (
+                <View style={s.row}>
+                  <T variant="meta" style={s.rowLabel}>Email</T>
+                  <T variant="body" noBn style={{ flex: 1 }}>{email}</T>
+                </View>
+              ) : null}
             </View>
+            <Btn kind="secondary" label="Sign out" onPress={() => void signOut()} />
           </View>
-          <View style={styles.row}>
-            {loading ? <Loading /> : error ? <Failure message={error} onRetry={reload} /> : (
-              <Text style={styles.muted}>Ashtami Date: {data?.profile ? (data.profile.complete ? 'in the deck' : 'card not finished') : 'not set up yet'}</Text>
-            )}
-          </View>
-
-          <View style={styles.section}>
-            <Text style={styles.h2}>Experiences</Text>
-            <Pressable style={styles.action} onPress={() => router.push('/experience/personality')}>
-              <Text style={styles.actionTitle}>Pujo Personality Map</Text>
-              <Text style={styles.muted}>Thirteen questions, your archetype, your Pujo planned.</Text>
-            </Pressable>
-            <Pressable style={styles.action} onPress={() => router.push('/date')}>
-              <Text style={styles.actionTitle}>Find your Ashtami date</Text>
-              <Text style={styles.muted}>Someone to go pandal-hopping with. 18+, one season.</Text>
-            </Pressable>
-            <Pressable style={styles.action} onPress={() => router.push('/experience/archetypes')}>
-              <Text style={styles.actionTitle}>The nine</Text>
-              <Text style={styles.muted}>Every Pujo personality, quiz or no quiz.</Text>
-            </Pressable>
-            <Pressable style={styles.action} onPress={() => router.push('/experience')}>
-              <Text style={styles.actionTitle}>All experiences</Text>
-              <Text style={styles.muted}>What’s live and what’s coming.</Text>
-            </Pressable>
-          </View>
-
-          <View style={styles.row}>
-            <Button label="Sign out" onPress={signOut} />
-          </View>
-        </ScrollView>
-      </SafeAreaView>
-    </Screen>
+        </View>
+      </View>
+    </Page>
   )
 }
 
-const styles = StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 10 },
-  avatar: { width: 56, height: 56, borderRadius: 28 },
-  name: { color: colors.pop, fontSize: 18, fontWeight: '600' },
-  muted: { color: colors.ash, fontSize: 14 },
-  section: { paddingHorizontal: 16, paddingVertical: 8, gap: 10 },
-  h2: { color: colors.pop, fontSize: 18, fontWeight: '700', marginBottom: 2 },
-  action: { backgroundColor: colors.slate, borderRadius: 14, padding: 14, gap: 2 },
-  actionTitle: { color: colors.pearl, fontSize: 16, fontWeight: '600' },
+/* .mk-tag */
+function Tag({ children }: { children: string }) {
+  return (
+    <View style={s.tag}>
+      <T style={s.tagText}>{children}</T>
+    </View>
+  )
+}
+
+function Stat({ label, value }: { label: string; value: string }) {
+  return (
+    <View style={s.stat}>
+      <T variant="meta">{label}</T>
+      <T style={s.statValue}>{value}</T>
+    </View>
+  )
+}
+
+const s = StyleSheet.create({
+  photo: { alignSelf: 'flex-start', alignItems: 'center', gap: 12, maxWidth: 220 },
+  avatar: {
+    width: 96, height: 96, borderRadius: 48, overflow: 'hidden', alignItems: 'center', justifyContent: 'center',
+    backgroundColor: colors.ink, borderWidth: 1, borderColor: 'rgba(242,241,237,0.12)', ...shadow.card,
+  },
+  photoActions: { alignItems: 'center', gap: 4 },
+  tags: { marginTop: 16, flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  tag: { paddingVertical: 3, paddingHorizontal: 10, borderRadius: 999, backgroundColor: 'rgba(242,241,237,0.08)' },
+  tagText: { fontSize: 12.5, lineHeight: 17.5, letterSpacing: 0.25, color: colors.pearl },
+  stats: { marginTop: 48, gap: 24 },
+  stat: { paddingTop: 16, borderTopWidth: 1, borderTopColor: 'rgba(242,241,237,0.12)' },
+  statValue: { marginTop: 8, fontFamily: fonts.display, fontSize: 36, lineHeight: 36, letterSpacing: -1.44, color: colors.white, fontVariant: ['tabular-nums'] },
+  manage: { paddingTop: 64 },
+  account: { marginTop: 32, gap: 16, alignItems: 'flex-start' },
+  /* a two-column list: the label column as wide as its longest label */
+  rows: { gap: 12, alignSelf: 'stretch' },
+  row: { flexDirection: 'row', alignItems: 'baseline', gap: 32 },
+  rowLabel: { width: 96 },
 })

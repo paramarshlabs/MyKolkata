@@ -1,0 +1,19 @@
+{
+  "cli": {
+    "version": ">= 16.0.0",
+    "appVersionSource": "local"
+  },
+  "build": {
+    "preview": {
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://mykolkata.vercel.app",
+        "EXPO_PUBLIC_SUPABASE_URL": "https://dlyzhtemldbnevcgoadj.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_9dcNIr8ZRdRGCjfV8MiAPQ_SmgW2hAi"
+      }
+    }
+  }
+}

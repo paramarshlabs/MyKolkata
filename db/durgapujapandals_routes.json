@@ -1,0 +1,543 @@
+{
+  "source_url": "https://durgapujapandals.vercel.app/routes",
+  "scraped_at": "2026-10-10T20:08:21.542916Z",
+  "page_title": "Durga Puja Pandal Hopping Routes Kolkata",
+  "zone_count": 2,
+  "route_count": 11,
+  "stop_count": 48,
+  "zones": [
+    {
+      "zone": "North Kolkata",
+      "title": "North Kolkata Routes",
+      "routes": [
+        {
+          "order": 1,
+          "title": "Mahatma Gandhi Road (near Sealdah)",
+          "full_title": "1. Mahatma Gandhi Road (near Sealdah)",
+          "stops": [
+            {
+              "order_in_route": 1,
+              "name": "Santosh Mitra Square",
+              "description": "Explore the vibrant Durga Puja celebrations at Santosh Mitra Square.",
+              "image_alt": "Santosh Mitra Square",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            },
+            {
+              "order_in_route": 2,
+              "name": "College Square",
+              "description": "Join the festivities at College Square with grand decorations.",
+              "image_alt": "College Square",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            },
+            {
+              "order_in_route": 3,
+              "name": "MD Ali Park",
+              "description": "Immerse yourself in the cultural events at MD Ali Park.",
+              "image_alt": "MD Ali Park",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            }
+          ],
+          "stop_count": 3
+        },
+        {
+          "order": 2,
+          "title": "Dum Dum & Lake Town",
+          "full_title": "2. Dum Dum & Lake Town",
+          "stops": [
+            {
+              "order_in_route": 1,
+              "name": "Sree Bhumi Sporting Club",
+              "description": "Experience the artistic themes at Sree Bhumi Sporting Club.",
+              "image_alt": "Sree Bhumi Sporting Club",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            },
+            {
+              "order_in_route": 2,
+              "name": "Dum Dum Park Bharat Chakra",
+              "description": "Celebrate the rich traditions at Dum Dum Park Bharat Chakra.",
+              "image_alt": "Dum Dum Park Bharat Chakra",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            },
+            {
+              "order_in_route": 3,
+              "name": "Dum Dum Park Tarun Sangha",
+              "description": "Join the vibrant celebrations at Dum Dum Park Tarun Sangha.",
+              "image_alt": "Dum Dum Park Tarun Sangha",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            },
+            {
+              "order_in_route": 4,
+              "name": "Lake Town Netaji Sporting",
+              "description": "Delight in the colorful pandals at Lake Town Netaji Sporting.",
+              "image_alt": "Lake Town Netaji Sporting",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            },
+            {
+              "order_in_route": 5,
+              "name": "Lake Town Adibashi Brinda",
+              "description": "Witness the cultural extravaganza at Lake Town Adibashi Brinda.",
+              "image_alt": "Lake Town Adibashi Brinda",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            }
+          ],
+          "stop_count": 5
+        },
+        {
+          "order": 3,
+          "title": "Sobhabazar & Girish Park (metro)",
+          "full_title": "3. Sobhabazar & Girish Park (metro)",
+          "stops": [
+            {
+              "order_in_route": 1,
+              "name": "Kumortuli Park Sarbojanin",
+              "description": "Explore the intricate designs at Kumortuli Park Sarbojanin.",
+              "image_alt": "Kumortuli Park Sarbojanin",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            },
+            {
+              "order_in_route": 2,
+              "name": "Ahiritola",
+              "description": "Join the celebrations at Ahiritola with traditional themes.",
+              "image_alt": "Ahiritola",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            },
+            {
+              "order_in_route": 3,
+              "name": "Shimla Street",
+              "description": "Experience the festive spirit at Shimla Street.",
+              "image_alt": "Shimla Street",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            },
+            {
+              "order_in_route": 4,
+              "name": "Kumortuli Sarbajanin",
+              "description": "Immerse yourself in the artistic heritage at Kumortuli Sarbajanin.",
+              "image_alt": "Kumortuli Sarbajanin",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            },
+            {
+              "order_in_route": 5,
+              "name": "Jagat Mukharjee Park",
+              "description": "Witness the grandeur of Jagat Mukharjee Park celebrations.",
+              "image_alt": "Jagat Mukharjee Park",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            },
+            {
+              "order_in_route": 6,
+              "name": "Beniatola",
+              "description": "Enjoy the cultural performances at Beniatola.",
+              "image_alt": "Beniatola",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            },
+            {
+              "order_in_route": 7,
+              "name": "Pathuria Ghata I",
+              "description": "Celebrate Durga Puja at Pathuria Ghata I with vibrant themes.",
+              "image_alt": "Pathuria Ghata I",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            },
+            {
+              "order_in_route": 8,
+              "name": "Darpanarayan Street",
+              "description": "Join the festivities at Darpanarayan Street.",
+              "image_alt": "Darpanarayan Street",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            },
+            {
+              "order_in_route": 9,
+              "name": "Bagbazar Sarbajanin",
+              "description": "Immerse yourself in the traditions at Bagbazar Sarbajanin.",
+              "image_alt": "Bagbazar Sarbajanin",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            },
+            {
+              "order_in_route": 10,
+              "name": "Tala Prottoye",
+              "description": "Experience the festive atmosphere at Tala Prottoye.",
+              "image_alt": "Tala Prottoye",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            },
+            {
+              "order_in_route": 11,
+              "name": "Tala Barowari",
+              "description": "Join the cultural celebrations at Tala Barowari.",
+              "image_alt": "Tala Barowari",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            }
+          ],
+          "stop_count": 11
+        },
+        {
+          "order": 4,
+          "title": "Shyambazar 5-point junction & Hatibagan",
+          "full_title": "4. Shyambazar 5-point junction & Hatibagan",
+          "stops": [
+            {
+              "order_in_route": 1,
+              "name": "Hatibagan Sarbojanin",
+              "description": "Experience the grandeur at Hatibagan Sarbojanin.",
+              "image_alt": "Hatibagan Sarbojanin",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            },
+            {
+              "order_in_route": 2,
+              "name": "Kasi Bose Lane",
+              "description": "Join the colorful celebrations at Kasi Bose Lane.",
+              "image_alt": "Kasi Bose Lane",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            },
+            {
+              "order_in_route": 3,
+              "name": "Nalin Sarkar Street",
+              "description": "Explore the festive themes at Nalin Sarkar Street.",
+              "image_alt": "Nalin Sarkar Street",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            },
+            {
+              "order_in_route": 4,
+              "name": "Nabin Pally",
+              "description": "Immerse yourself in the traditions at Nabin Pally.",
+              "image_alt": "Nabin Pally",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            }
+          ],
+          "stop_count": 4
+        },
+        {
+          "order": 5,
+          "title": "Ultadanga",
+          "full_title": "5. Ultadanga",
+          "stops": [
+            {
+              "order_in_route": 1,
+              "name": "Ultadanga Pallysree",
+              "description": "Celebrate Durga Puja at Ultadanga Pallysree.",
+              "image_alt": "Ultadanga Pallysree",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            },
+            {
+              "order_in_route": 2,
+              "name": "Ultadanga Sangrami",
+              "description": "Join the festivities at Ultadanga Sangrami.",
+              "image_alt": "Ultadanga Sangrami",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            },
+            {
+              "order_in_route": 3,
+              "name": "Golaghata Sarbojanin",
+              "description": "Experience the cultural events at Golaghata Sarbojanin.",
+              "image_alt": "Golaghata Sarbojanin",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            }
+          ],
+          "stop_count": 3
+        },
+        {
+          "order": 6,
+          "title": "Maniktala",
+          "full_title": "6. Maniktala",
+          "stops": [
+            {
+              "order_in_route": 1,
+              "name": "Chaltabagan",
+              "description": "Join the celebrations at Chaltabagan.",
+              "image_alt": "Chaltabagan",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            },
+            {
+              "order_in_route": 2,
+              "name": "Loha Patti",
+              "description": "Explore the festive spirit at Loha Patti.",
+              "image_alt": "Loha Patti",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            },
+            {
+              "order_in_route": 3,
+              "name": "Vivekananda Sporting",
+              "description": "Celebrate the traditions at Vivekananda Sporting.",
+              "image_alt": "Vivekananda Sporting",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            },
+            {
+              "order_in_route": 4,
+              "name": "Bayam Samity",
+              "description": "Immerse yourself in the cultural events at Bayam Samity.",
+              "image_alt": "Bayam Samity",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            },
+            {
+              "order_in_route": 5,
+              "name": "Lala Bagan",
+              "description": "Join the festivities at Lala Bagan.",
+              "image_alt": "Lala Bagan",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            },
+            {
+              "order_in_route": 6,
+              "name": "Kar Bagan",
+              "description": "Experience the vibrant celebrations at Kar Bagan.",
+              "image_alt": "Kar Bagan",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            }
+          ],
+          "stop_count": 6
+        },
+        {
+          "order": 7,
+          "title": "Khanta Theatre Crossing & Kankurgachi",
+          "full_title": "7. Khanta Theatre Crossing & Kankurgachi",
+          "stops": [
+            {
+              "order_in_route": 1,
+              "name": "Beleghata 33 Pally",
+              "description": "Celebrate at Beleghata 33 Pally.",
+              "image_alt": "Beleghata 33 Pally",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            },
+            {
+              "order_in_route": 2,
+              "name": "Kankurgachi Mitali Sangha",
+              "description": "Join the celebrations at Kankurgachi Mitali Sangha.",
+              "image_alt": "Kankurgachi Mitali Sangha",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            },
+            {
+              "order_in_route": 3,
+              "name": "Kankurgachi Yubak Brinda",
+              "description": "Experience the vibrant themes at Kankurgachi Yubak Brinda.",
+              "image_alt": "Kankurgachi Yubak Brinda",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            }
+          ],
+          "stop_count": 3
+        }
+      ]
+    },
+    {
+      "zone": "South Kolkata",
+      "title": "South Kolkata Routes",
+      "routes": [
+        {
+          "order": 1,
+          "title": "New Alipore",
+          "full_title": "1. New Alipore",
+          "stops": [
+            {
+              "order_in_route": 1,
+              "name": "Suruchi Sangha",
+              "description": "Join the celebrations at Suruchi Sangha.",
+              "image_alt": "Suruchi Sangha",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            },
+            {
+              "order_in_route": 2,
+              "name": "Buro Shibtala",
+              "description": "Explore the festive decorations at Buro Shibtala.",
+              "image_alt": "Buro Shibtala",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            }
+          ],
+          "stop_count": 2
+        },
+        {
+          "order": 2,
+          "title": "Khiddirpoore",
+          "full_title": "2. Khiddirpoore",
+          "stops": [
+            {
+              "order_in_route": 1,
+              "name": "Pally Sharadiya",
+              "description": "Immerse yourself in the traditions at Pally Sharadiya.",
+              "image_alt": "Pally Sharadiya",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            },
+            {
+              "order_in_route": 2,
+              "name": "75 Pally",
+              "description": "Experience the grandeur at 75 Pally.",
+              "image_alt": "75 Pally",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            },
+            {
+              "order_in_route": 3,
+              "name": "25 Pally",
+              "description": "Join the celebrations at 25 Pally.",
+              "image_alt": "25 Pally",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            },
+            {
+              "order_in_route": 4,
+              "name": "Nabarag",
+              "description": "Explore the festive spirit at Nabarag.",
+              "image_alt": "Nabarag",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            },
+            {
+              "order_in_route": 5,
+              "name": "Yubak Sangha",
+              "description": "Celebrate the traditions at Yubak Sangha.",
+              "image_alt": "Yubak Sangha",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            },
+            {
+              "order_in_route": 6,
+              "name": "Kabi Tirtha",
+              "description": "Join the cultural festivities at Kabi Tirtha.",
+              "image_alt": "Kabi Tirtha",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            },
+            {
+              "order_in_route": 7,
+              "name": "Yuba Gosthi",
+              "description": "Experience the vibrant celebrations at Yuba Gosthi.",
+              "image_alt": "Yuba Gosthi",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            }
+          ],
+          "stop_count": 7
+        },
+        {
+          "order": 3,
+          "title": "Behala",
+          "full_title": "3. Behala",
+          "stops": [
+            {
+              "order_in_route": 1,
+              "name": "Sankrail",
+              "description": "Immerse yourself in the celebrations at Sankrail.",
+              "image_alt": "Sankrail",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            },
+            {
+              "order_in_route": 2,
+              "name": "Bansdroni",
+              "description": "Join the festive spirit at Bansdroni.",
+              "image_alt": "Bansdroni",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            }
+          ],
+          "stop_count": 2
+        },
+        {
+          "order": 4,
+          "title": "Maharaja Tagore Road",
+          "full_title": "4. Maharaja Tagore Road",
+          "stops": [
+            {
+              "order_in_route": 1,
+              "name": "Saraswati Park",
+              "description": "Celebrate Durga Puja at Saraswati Park.",
+              "image_alt": "Saraswati Park",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            },
+            {
+              "order_in_route": 2,
+              "name": "Pratiksha",
+              "description": "Join the festivities at Pratiksha.",
+              "image_alt": "Pratiksha",
+              "image_url": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75",
+              "link_href": "#",
+              "image_url_absolute": "https://durgapujapandals.vercel.app/_next/image?url=%2Fgoddess-durga.jpg&w=640&q=75"
+            }
+          ],
+          "stop_count": 2
+        }
+      ]
+    }
+  ],
+  "notes": "All card images on source page are placeholder /goddess-durga.jpg; Learn More links are placeholder #."
+}
