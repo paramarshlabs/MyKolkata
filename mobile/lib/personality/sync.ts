@@ -4,7 +4,7 @@ import type { ArchetypeId, DimensionId, Vector } from './types'
 /*
  * Pujo Sync: how much of one Pujo night two people would both enjoy.
  * Not chemistry, not compatibility, not a prediction of anything else
- * (see product-design/pujo-personality/07-pujo-match.md §3).
+ * (see docs/product-design/pujo-personality/07-pujo-match.md §3).
  *
  * Five kinds of fit, each from a few dimensions. Each person's satisfaction
  * weights the dimensions their own archetype cares about; the two are combined

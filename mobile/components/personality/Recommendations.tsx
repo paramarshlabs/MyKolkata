@@ -11,7 +11,7 @@ import { T } from '../kit/T'
 import { Note } from './bits'
 import { PHOTOS, RECOMMENDATION_SCENES } from './scenes'
 
-/* The curated recommendations for one archetype (frontend/components/pujo-personality/Recommendations.tsx):
+/* The curated recommendations for one archetype (web/components/pujo-personality/Recommendations.tsx):
    three routes, eight pandals, three plates, a few things to try, and the playlist. */
 
 const DIET_LABEL: Record<Diet, string> = { veg: 'Veg', egg: 'Egg', nonveg: 'Non-veg' }

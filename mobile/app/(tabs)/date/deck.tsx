@@ -16,7 +16,7 @@ import { colors, radius } from '../../../lib/theme'
 
 /*
  * The deck: one screen — the header, the card and the buttons, nothing to
- * scroll to. Twin of frontend/components/ashtami-date/Deck.tsx: the queue
+ * scroll to. Twin of web/components/ashtami-date/Deck.tsx: the queue
  * tops itself up as it runs low, the swipe goes while the card is still
  * flying, and the matches pill keeps up on its own, so a "for me" said back
  * while you're here gets its moment too.
@@ -24,7 +24,7 @@ import { colors, radius } from '../../../lib/theme'
 
 type Status = 'loading' | 'ready' | 'error' | 'closed' | 'paused'
 
-/* the server's deck size (frontend/lib/ashtami-date/config.ts): a shorter batch means nobody else right now */
+/* the server's deck size (web/lib/ashtami-date/config.ts): a shorter batch means nobody else right now */
 const DECK_SIZE = 12
 /* how often the matches pill asks, while the deck is on screen */
 const MATCHES_EVERY_MS = 15_000

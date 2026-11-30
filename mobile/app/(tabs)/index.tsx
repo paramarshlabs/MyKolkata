@@ -14,7 +14,7 @@ import { Searching, type SearchingFeed } from '../../components/home/Searching'
 import { edge } from '../../lib/theme'
 
 /*
- * Home — frontend/app/(main)/home (components/home/HomeView) at phone width:
+ * Home — web/app/(main)/home (components/home/HomeView) at phone width:
  * the hero, the news, what the paras are saying, what the city is searching,
  * Instagram, the market, and the closing band.
  *

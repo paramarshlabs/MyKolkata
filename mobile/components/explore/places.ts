@@ -3,7 +3,7 @@ import { api } from '../../lib/api'
 import type { CityIconName } from '../kit/Icon'
 
 /*
- * The web's live-place layer (frontend/lib/livePlaces.ts and
+ * The web's live-place layer (web/lib/livePlaces.ts and
  * lib/places/taxonomy.ts), so /places and /near-you ask the API the same
  * questions and present the answers the same way.
  */

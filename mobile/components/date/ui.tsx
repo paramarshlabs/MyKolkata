@@ -14,7 +14,7 @@ import { FloatingTop, NAV_HEIGHT } from '../shell/FloatingTop'
 import { NIGHT_DAYS } from './shared'
 
 /*
- * The page and the small parts of frontend/styles/AshtamiDate.module.css,
+ * The page and the small parts of web/styles/AshtamiDate.module.css,
  * at a 390px phone. These are stack screens, so no tab bar: the house ground,
  * the floating mark and controls riding at the top (as the web's MainShell
  * shows them on a phone), and content from nav + 14px, as .page has it.

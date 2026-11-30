@@ -6,7 +6,7 @@ import type {
 
 /*
  * The Pujo Personality scoring engine. A typed port of
- * product-design/pujo-personality/model/scoring.mjs, which is where the model
+ * docs/product-design/pujo-personality/model/scoring.mjs, which is where the model
  * is simulated and validated (see that folder's SIMULATION.md).
  *
  * Interpretable on purpose: every answer moves named dimensions by a stated

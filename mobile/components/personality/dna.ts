@@ -1,4 +1,4 @@
-/* Copied from frontend/lib/pujo-personality/dna.ts (geometry only). */
+/* Copied from web/lib/pujo-personality/dna.ts (geometry only). */
 import { DIMENSION_FAMILIES } from '../../lib/personality/config'
 import { petalPath } from './sigils'
 import type { DimensionId, Vector } from '../../lib/personality/types'

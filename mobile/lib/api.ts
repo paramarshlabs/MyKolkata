@@ -2,8 +2,8 @@ import { API_URL } from './env'
 import { supabase } from './supabase'
 
 /*
- * Talks to the Next.js route handlers (frontend/app/api). The access token goes
- * in the Authorization header; the server verifies it (frontend/lib/auth.ts).
+ * Talks to the Next.js route handlers (web/app/api). The access token goes
+ * in the Authorization header; the server verifies it (web/lib/auth.ts).
  * Public catalogue routes work without one, personal routes answer 401.
  */
 export class ApiError extends Error {

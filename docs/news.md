@@ -4,10 +4,10 @@ IMPORTANT:
 Before changing anything, inspect the existing implementation and reuse the existing architecture.
 
 Relevant existing pieces include:
-- `frontend/app/(main)/home/`
-- `frontend/app/api/news/`
-- `frontend/prisma/schema.prisma`
-- `frontend/prisma/seed.js`
+- `web/app/(main)/home/`
+- `web/app/api/news/`
+- `web/prisma/schema.prisma`
+- `web/prisma/seed.js`
 - existing `News` model
 - existing Anakin integration
 - existing image discovery/enrichment utilities

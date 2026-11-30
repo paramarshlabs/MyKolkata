@@ -1,7 +1,7 @@
 import { API_URL } from '../../lib/env'
 
 /*
- * Times as people say them, on the Kolkata clock (frontend/lib/home/when.ts,
+ * Times as people say them, on the Kolkata clock (web/lib/home/when.ts,
  * components/home/NewsBand.tsx newsAge). Kolkata has no daylight saving, so
  * the Kolkata day is UTC shifted by 5:30 — no Intl time zones needed, which
  * Hermes doesn't promise on every device.
@@ -59,7 +59,7 @@ export const isBengali = (text: string) => /[ঀ-৿]/.test(text)
 export const mediaUrl = (src: string | null | undefined) => (src ? (src.startsWith('/') ? `${API_URL}${src}` : src) : null)
 
 /* ------------------------------------------------------------ titles -- */
-/* frontend/lib/news/home.ts displayTitle, with lib/news/sources.ts's names */
+/* web/lib/news/home.ts displayTitle, with lib/news/sources.ts's names */
 const PUBLICATION_NAMES = [
   'Anandabazar Patrika', 'Bartaman', 'Business Standard', 'Cricbuzz', 'Deccan Herald', 'ESPNcricinfo', 'Ei Samay',
   'Get Bengal', 'Goal', 'Hindustan Times', 'India Today', 'Khel Now', 'Millennium Post', 'Mint', 'NDTV', 'News18', 'PTI',

@@ -16,7 +16,7 @@ const AGE = PREFERENCE_FLOW.find((q) => q.id === 'pref_age')!
 
 /*
  * Everything leaves from here, and only after the age question: under 18,
- * no links (frontend/components/pujo-personality/ShareSheet.tsx). The web
+ * no links (web/components/pujo-personality/ShareSheet.tsx). The web
  * draws the card on a canvas and shares the PNG; here the card is shown as a
  * view and the share sheet carries the words and the link.
  */

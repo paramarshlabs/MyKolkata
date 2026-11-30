@@ -1,19 +1,19 @@
 # MyKolkata 
 
-MyKolkata is a production-ready application for exploring Kolkata, sponsored by <img src="../frontend/public/anakin.png" alt="Anakin" height="20" align="absmiddle" />.
+MyKolkata is a production-ready application for exploring Kolkata, sponsored by <img src="../web/public/anakin.png" alt="Anakin" height="20" align="absmiddle" />.
 
 <img width="1920" height="1080" alt="Coordination of agents" src="https://github.com/user-attachments/assets/1774a71c-ffcc-4927-a2dd-af6308bde718" />
 
 
 ## Technical docs:
 
-The production frontend lives in **[`frontend/`](frontend/)**.
+The production web app lives in **[`web/`](../web/)**.
 
 ## Quick Start
 
 ```bash
-cd frontend
-put .env.local in frontend/
+cd web
+put .env.local in web/
 ```
 
 Then open the local application in your browser.
@@ -40,7 +40,7 @@ npm run dev
 
 ## Available Scripts
 
-Run these commands from `frontend/`:
+Run these commands from `web/`:
 
 | Command           | Description                                          |
 | ----------------- | ---------------------------------------------------- |

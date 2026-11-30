@@ -7,7 +7,7 @@ import type { Answer, ArchetypeId, DimensionId, PujoResult } from './types'
 
 /*
  * What the Pujo Personality keeps on the phone, and nowhere else — the native
- * twin of frontend/lib/pujo-personality/session.ts. AsyncStorage plays both
+ * twin of web/lib/pujo-personality/session.ts. AsyncStorage plays both
  * the localStorage and sessionStorage roles: a quiz in progress lives under
  * one key, the revealed result under another. Under 18 the result is kept in
  * memory only, matching the web's session-only rule.

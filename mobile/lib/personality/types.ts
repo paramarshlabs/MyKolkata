@@ -1,5 +1,5 @@
 /* The Pujo Personality's shared types. The model's source of truth is the JSON
-   in ./model (copied from product-design/pujo-personality/model, kept in sync
+   in ./model (copied from docs/product-design/pujo-personality/model, kept in sync
    by tests/pujoPersonalityModel.test.mjs). */
 
 export type DimensionId =

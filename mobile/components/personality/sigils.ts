@@ -1,4 +1,4 @@
-/* Copied from frontend/lib/pujo-personality/sigils.ts: the same drawings, as data. */
+/* Copied from web/lib/pujo-personality/sigils.ts: the same drawings, as data. */
 import type { ArchetypeId } from '../../lib/personality/types'
 
 /*

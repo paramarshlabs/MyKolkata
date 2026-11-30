@@ -7,7 +7,7 @@ import { T } from '../kit/T'
 import { StoryMedia } from './StoryMedia'
 
 /* One story on the wall, and the fields a story is written in. Twin of the
-   StoryCard and form in frontend/app/(main)/community/CommunityClient.tsx. */
+   StoryCard and form in web/app/(main)/community/CommunityClient.tsx. */
 
 export const TITLE_MAX = 120
 export const STORY_MAX = 2000

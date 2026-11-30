@@ -4,7 +4,7 @@ import { api } from '../../lib/api'
 import { supabase } from '../../lib/supabase'
 
 /*
- * A profile photo of your own — the native twin of frontend/lib/profile/
+ * A profile photo of your own — the native twin of web/lib/profile/
  * photoClient.ts. Redrawn on this phone before it goes anywhere: a centred
  * square, at most 640px, a fresh JPEG (EXIF, GPS and the rest drop off in the
  * redraw). The server strips again anyway. Limits as lib/profile/photo.ts.

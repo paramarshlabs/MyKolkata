@@ -11,7 +11,7 @@ import { colors, radius } from '../../../lib/theme'
 
 /*
  * Find your Ashtami date: the way in. Twin of
- * frontend/app/(main)/experience/swipe/AshtamiDateClient.tsx — your own card
+ * web/app/(main)/experience/swipe/AshtamiDateClient.tsx — your own card
  * decides where you land: no card, the landing; half a card, the steps; a
  * whole one, the deck. The steps and the deck are their own screens here.
  */

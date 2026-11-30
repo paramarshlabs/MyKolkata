@@ -7,14 +7,14 @@ This is the design bible for My Kolkata. It supersedes the previous visual langu
 It absorbs `design/self.md`, takes cinematic structure from `design/netflix.md`, surface
 discipline from `design/spotify.md`, and its atmosphere from the four moodboard images in `design/`.
 
-**Live reference:** [`/brand-kit`](src/pages/brand-kit.jsx) — every token, motif, icon and motion
+**Live reference:** [`/brand-kit`](../web/app/brand-kit/page.tsx) — every token, motif, icon and motion
 curve in this document is rendered and interactive there: the medallion blooms, the Bengali weight and
 width axes are draggable, the easing curves play, and the Pujo countdown runs. When the two
 disagree, the brand kit is right.
 
 **Version 1.5** — the Pujo Personality: nine archetype **sigils** drawn in the emblem language
 (§7C), archetype card grounds, the Pujo DNA chart and share cards (§9.8). Full rationale in
-[`product-design/pujo-personality/08-visual-bible.md`](../product-design/pujo-personality/08-visual-bible.md).
+[`docs/product-design/pujo-personality/08-visual-bible.md`](product-design/pujo-personality/08-visual-bible.md).
 
 **Version 1.4** — the flat black replaced with a cool three-step surface scale (§3.1); **Taxi
 Yellow** introduced as the warm accent Warm Sand's retirement had left missing (§3.1, §3.7); cards,
@@ -569,7 +569,7 @@ beguni). On paper the body becomes Obsidian and the accent Ruby, as for every em
 | Dhunuchi | The dhunuchi, smoke rising (the *Dhunuchi* emblem) | Crimson, the embers; Taxi Yellow on its own Crimson Depth card |
 | Shiuli | Five petals and one stem (the *Shiuli* emblem) | Taxi Yellow, the stem |
 
-- One source: the shapes live as data in `frontend/lib/pujo-personality/sigils.ts`, so the page,
+- One source: the shapes live as data in `web/lib/pujo-personality/sigils.ts`, so the page,
   the share-card canvas and the link previews all draw the same sigil.
 - A sigil blooms once, part by part, in the reveal. That is the page's one moment (§11.3).
   Everywhere else it is still.
@@ -1004,7 +1004,7 @@ Observant, not promotional. The "Art of Noticing" register.
 
 ## 13. Tokens
 
-Implemented in [`src/styles/brand-tokens.css`](src/styles/brand-tokens.css).
+Implemented in [`web/styles/brand-tokens.css`](../web/styles/brand-tokens.css).
 
 ```css
 :root {

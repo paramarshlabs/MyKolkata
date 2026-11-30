@@ -11,7 +11,7 @@ import { T } from '../kit/T'
 import { TextBtn } from './bits'
 
 /*
- * The quiz screens, the twin of frontend/components/pujo-personality/Quiz.tsx
+ * The quiz screens, the twin of web/components/pujo-personality/Quiz.tsx
  * (styles/PujoPersonality.module.css "quiz"): the questions with an alpona
  * progress rule, the rapid-fire swipes, the tie-breaker and the drumroll.
  */

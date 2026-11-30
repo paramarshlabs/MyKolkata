@@ -7,7 +7,7 @@ import { Page } from '../../components/shell/Page'
 import { colors, edge } from '../../lib/theme'
 
 /*
- * About the creator, the twin of frontend/app/(main)/about-creator/page.tsx.
+ * About the creator, the twin of web/app/(main)/about-creator/page.tsx.
  * Reached from the account menu; like the web's (main) pages it keeps the
  * tab bar and the floating controls. The contributors come from GitHub's
  * public API, as the web's server render does.

@@ -9,7 +9,7 @@ import { CityIcon, UiIcon, type CityIconName, type UiIconName } from './Icon'
 import { Sprig } from './brand'
 import { T } from './T'
 
-/* The web's component layer (frontend/styles/brand.css), one-for-one. */
+/* The web's component layer (web/styles/brand.css), one-for-one. */
 
 /* ------------------------------------------------------------- .mk-btn -- */
 type BtnProps = {

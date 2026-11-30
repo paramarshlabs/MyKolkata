@@ -9,7 +9,7 @@ import { Sigil } from './Sigil'
 
 type Props = { you: Pick<ShareCard, 'primary' | 'vector'>; them: Pick<ShareCard, 'primary' | 'vector'>; themLabel?: string }
 
-/* Two Pujos side by side (frontend/components/pujo-personality/Compare.tsx). Pujo Sync
+/* Two Pujos side by side (web/components/pujo-personality/Compare.tsx). Pujo Sync
    measures how much of one Pujo night both would enjoy, and says so: nothing more. */
 export function Compare({ you, them, themLabel = 'Your friend' }: Props) {
   const router = useRouter()

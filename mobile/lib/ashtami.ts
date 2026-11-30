@@ -2,8 +2,8 @@ import { api } from './api'
 
 /*
  * Find your Ashtami date, on the phone: the native twin of
- * frontend/components/ashtami-date/api.ts plus the constants from
- * frontend/lib/ashtami-date/config.ts. The server keeps every rule (deck,
+ * web/components/ashtami-date/api.ts plus the constants from
+ * web/lib/ashtami-date/config.ts. The server keeps every rule (deck,
  * first move, expiry, limits); what lives here is what the screens need to
  * ask and to show.
  */

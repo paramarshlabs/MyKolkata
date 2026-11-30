@@ -14,7 +14,7 @@ import { SCENES, storyScenesFor, type SceneFrame } from './scenes'
 /*
  * "A glimpse of your Pujo": the stacked photo deck, the line, and (on a
  * result) what in the answers led here and a soundtrack for the walk.
- * frontend/components/pujo-personality/{ResultGlimpse,ArchetypeGlimpse,SceneCarousel}.tsx,
+ * web/components/pujo-personality/{ResultGlimpse,ArchetypeGlimpse,SceneCarousel}.tsx,
  * styles/ResultGlimpse.module.css at max-width 760px.
  */
 

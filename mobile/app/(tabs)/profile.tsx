@@ -14,7 +14,7 @@ import { colors, edge, fonts, shadow } from '../../lib/theme'
 
 /*
  * Who you are here, and the account underneath — the twin of
- * frontend/app/(main)/profile/ProfileClient.tsx (styles/Profile.module.css at
+ * web/app/(main)/profile/ProfileClient.tsx (styles/Profile.module.css at
  * phone width). Reached from the account menu; the session is the account.
  */
 

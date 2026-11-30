@@ -48,4 +48,4 @@ docs/datasource.md
 
 google_auth.json
 db/kolkata_puja_pandals.csv
-frontend/public/mykolkatacontent
+web/public/mykolkatacontent

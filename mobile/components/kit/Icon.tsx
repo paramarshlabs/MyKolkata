@@ -1,4 +1,4 @@
-/* GENERATED from frontend/components/brand/icons.tsx — same drawings, as react-native-svg.
+/* GENERATED from web/components/brand/icons.tsx — same drawings, as react-native-svg.
    Regenerate rather than hand-edit if the web set changes. */
 import type { ReactNode } from 'react'
 import Svg, { Circle, Path, Rect } from 'react-native-svg'

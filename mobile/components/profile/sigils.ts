@@ -1,4 +1,4 @@
-/* Copied from frontend/lib/pujo-personality/sigils.ts (the shape data only), so the
+/* Copied from web/lib/pujo-personality/sigils.ts (the shape data only), so the
    profile can draw the archetype's sigil natively. Keep in step with the web. */
 import type { ArchetypeId } from '../../lib/personality/types'
 

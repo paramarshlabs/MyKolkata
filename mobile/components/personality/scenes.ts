@@ -2,7 +2,7 @@ import type { ImageContentPosition } from 'expo-image'
 import type { ArchetypeId } from '../../lib/personality/types'
 
 /*
- * The photographs behind each archetype: frontend/components/pujo-personality/resultScenes.ts,
+ * The photographs behind each archetype: web/components/pujo-personality/resultScenes.ts,
  * with the web's public/personality-story/ files bundled under assets/personality/
  * (the AVIFs re-encoded as JPEG, which Metro bundles by default). CREDITS.md travels with them.
  */

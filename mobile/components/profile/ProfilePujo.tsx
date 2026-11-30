@@ -12,7 +12,7 @@ import { Sigil } from './Sigil'
 
 /* Your Pujo, on your profile: the result from this phone if you took the quiz
    here, or the one you kept on your account if you took it somewhere else.
-   Nothing new is saved from here. Twin of frontend/app/(main)/profile/ProfilePujo.tsx. */
+   Nothing new is saved from here. Twin of web/app/(main)/profile/ProfilePujo.tsx. */
 export function ProfilePujo() {
   const router = useRouter()
   const { session } = useAuth()

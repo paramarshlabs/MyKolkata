@@ -7,7 +7,7 @@ import { AuthProvider, useAuth } from '../lib/auth'
 import { LanguageProvider } from '../lib/i18n'
 import { colors, fonts } from '../lib/theme'
 
-/* The sign-in wall, the native twin of frontend/proxy.ts: signed out means /login. */
+/* The sign-in wall, the native twin of web/proxy.ts: signed out means /login. */
 function Gate() {
   const { session, loading } = useAuth()
   const segments = useSegments()

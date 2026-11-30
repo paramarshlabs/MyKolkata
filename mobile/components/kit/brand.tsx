@@ -5,7 +5,7 @@ import { colors } from '../../lib/theme'
 import { T } from './T'
 
 /*
- * The brand motifs from frontend/components/brand/kolka.tsx and Alpona.tsx,
+ * The brand motifs from web/components/brand/kolka.tsx and Alpona.tsx,
  * same geometry. Filled, not stroked (design.md §5).
  */
 

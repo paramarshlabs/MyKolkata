@@ -10,7 +10,7 @@ import { DBtn, line, lineStrong, Problem, Sheet, sheetText, text } from './ui'
 
 /*
  * "you" and the safety actions, as bottom sheets
- * (frontend/components/ashtami-date/ProfileSheet.tsx and Safety.tsx).
+ * (web/components/ashtami-date/ProfileSheet.tsx and Safety.tsx).
  */
 
 const actions: ViewStyle = { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 12 }

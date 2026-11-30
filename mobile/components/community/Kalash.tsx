@@ -2,7 +2,7 @@ import Svg, { Circle, G, Path } from 'react-native-svg'
 import { petalPath } from '../kit/brand'
 import { colors } from '../../lib/theme'
 
-/* The kalash emblem from frontend/components/brand/emblems.tsx (prosperity,
+/* The kalash emblem from web/components/brand/emblems.tsx (prosperity,
    contribution): Pearl body, Crimson accent, one Taxi stroke. 64px grid. */
 const LEAVES: [number, number, number, number, number][] = [
   [19, 25, -58, 21, 5.5], [45, 25, 58, 21, 5.5], [25, 22, -30, 22, 5.5], [39, 22, 30, 22, 5.5], [32, 20, 0, 15, 5],

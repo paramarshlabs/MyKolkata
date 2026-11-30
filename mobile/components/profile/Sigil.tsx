@@ -7,7 +7,7 @@ import { SIGILS, type SigilColours } from './sigils'
 const DARK: SigilColours = { body: colors.pearl, accent: colors.crimson, yellow: colors.taxi, ground: colors.obsidian }
 
 /* One of the nine archetype sigils, at rest (the web's bloom is for the reveal,
-   not the profile). Twin of frontend/components/pujo-personality/Sigil.tsx. */
+   not the profile). Twin of web/components/pujo-personality/Sigil.tsx. */
 export function Sigil({ id, size = 64, colours = DARK }: { id: ArchetypeId; size?: number; colours?: SigilColours }) {
   return (
     <Svg viewBox="0 0 64 64" width={size} height={size}>

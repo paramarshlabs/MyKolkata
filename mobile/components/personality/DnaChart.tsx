@@ -12,7 +12,7 @@ import { DNA_BOX, DNA_CENTRE, DNA_DISC, DNA_TYPICAL_RADIUS, dnaShapes } from './
 /* react-native-svg on web takes a click, not the responder props behind onPress */
 const tap = (fn: () => void) => (Platform.OS === 'web' ? ({ onClick: fn } as object) : { onPress: fn })
 
-/* The Pujo DNA as an alpona (frontend/components/pujo-personality/DnaChart.tsx):
+/* The Pujo DNA as an alpona (web/components/pujo-personality/DnaChart.tsx):
    petals labelled on tap, and the list beneath says the same in words. */
 export function DnaChart({ vector }: { vector: Vector }) {
   const petals = dnaPetals(vector)

@@ -5,7 +5,7 @@ import { T } from '../kit/T'
 import { colors, fonts, radius, shadow } from '../../lib/theme'
 import { LiveHead } from './Heads'
 
-/* frontend/lib/home/instagram_feed.ts, picked by hand — keep the two in step */
+/* web/lib/home/instagram_feed.ts, picked by hand — keep the two in step */
 type CuratedGram = string | { url: string; title: string }
 const INSTAGRAM_FEED: CuratedGram[] = [
   { url: 'https://www.instagram.com/p/DbOMx8kzWcB', title: 'That’s how কলকাতা sounds to me 🤌❤️ . . . Follow @ig.sandyy19 for more such contents ❤️ . . . #kolkata #fyp #explore #relatable #instagram  . . . [ Kolkata , Howrah Bridge , Victoria Memorial , Calcutta , Bengali song , Dev Song , Nostalgic, Aesthetic , Sunset , Rain , North Kolkata , Couple , Love , Explore , Fyp ]' },

@@ -18,7 +18,7 @@ import { edge } from '../../../lib/theme'
  * The Pujo Personality, natively: thirteen questions, the rapid round, the
  * tie-breaker when it is close, the reveal, and everything after it. Scored
  * on the phone and kept there (lib/personality/store.ts), the twin of
- * frontend/components/pujo-personality/PujoPersonality.tsx. A signed-in
+ * web/components/pujo-personality/PujoPersonality.tsx. A signed-in
  * person's answers also sit on their account (user_metadata.pujo), as on web.
  */
 

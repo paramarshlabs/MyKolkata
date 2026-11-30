@@ -5,7 +5,7 @@ import { colors, radius } from '../../lib/theme'
 import { T } from '../kit/T'
 
 /*
- * A story's link, the twin of frontend/app/(main)/community/StoryMedia.tsx and
+ * A story's link, the twin of web/app/(main)/community/StoryMedia.tsx and
  * lib/stories/media.ts. Images (and public Drive files) show straight from
  * their host. Instagram and X posts are iframes on the web; without a webview
  * here they open in the provider's app instead. Anything else is a link.

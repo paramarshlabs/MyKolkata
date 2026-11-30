@@ -5,7 +5,7 @@ import { colors } from '../../lib/theme'
 import { petalPath } from '../kit/brand'
 
 /*
- * The drawn parts of Find your Ashtami date (frontend/components/ashtami-date/marks.tsx),
+ * The drawn parts of Find your Ashtami date (web/components/ashtami-date/marks.tsx),
  * same geometry: the scalloped sticker like a sweet shop's price tag, the
  * shiuli for the super-like, the sprig for "for me", and the alpona burst.
  */

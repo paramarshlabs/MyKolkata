@@ -8,7 +8,7 @@ import { Page } from '../../components/shell/Page'
 import { colors, edge, fonts, shadow } from '../../lib/theme'
 
 /*
- * /experience, natively (frontend/app/(main)/experience/page.tsx and
+ * /experience, natively (web/app/(main)/experience/page.tsx and
  * styles/Experiences.module.css at phone width): two cards a row, each the
  * swipe card at rest. Live ones link; the rest say "Coming soon".
  */

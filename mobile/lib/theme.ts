@@ -1,7 +1,7 @@
 import type { TextStyle, ViewStyle } from 'react-native'
 
 /*
- * The brand, as the web has it: frontend/styles/brand-tokens.css, brand.css and
+ * The brand, as the web has it: web/styles/brand-tokens.css, brand.css and
  * the @theme in app/globals.css (spec: /design.md). Values here are the phone
  * sizes — the web's clamp() floors at a 390px viewport.
  *

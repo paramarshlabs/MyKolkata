@@ -20,7 +20,7 @@ type Props = {
 
 const SPRINGY = Easing.bezier(0.34, 1.56, 0.64, 1)
 
-/* The product's one loud moment: the screen people screenshot (frontend/components/ashtami-date/MatchMoment.tsx). */
+/* The product's one loud moment: the screen people screenshot (web/components/ashtami-date/MatchMoment.tsx). */
 export function MatchMoment({ match, myPhoto, onClose, onChat }: Props) {
   const insets = useSafeAreaInsets()
   const [note, setNote] = useState<string | null>(null)

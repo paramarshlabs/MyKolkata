@@ -4,11 +4,11 @@ import { ZONES, type MatchView, type Night, type SocialKind, type ZoneId } from 
 
 /*
  * The parts of Find your Ashtami date the screens share that lib/ashtami.ts
- * doesn't carry: the nights' dates (frontend/lib/pujo.ts), the countdown,
- * and the feature's sentences (frontend/components/ashtami-date/shared.tsx).
+ * doesn't carry: the nights' dates (web/lib/pujo.ts), the countdown,
+ * and the feature's sentences (web/components/ashtami-date/shared.tsx).
  */
 
-/* Durga Puja 2026, as frontend/lib/pujo.ts has it. Saptami runs over two dates. */
+/* Durga Puja 2026, as web/lib/pujo.ts has it. Saptami runs over two dates. */
 export const NIGHT_DAYS: Record<Night, { bn: string; iso: string; lastIso?: string }> = {
   saptami: { bn: 'সপ্তমী', iso: '2026-10-17T00:00:00+05:30', lastIso: '2026-10-18T00:00:00+05:30' },
   ashtami: { bn: 'অষ্টমী', iso: '2026-10-19T00:00:00+05:30' },
@@ -76,7 +76,7 @@ export function firstMoveLine(match: MatchView, now = Date.now()): string {
 }
 
 /*
- * A failed call, in the feature's voice (frontend/components/ashtami-date/api.ts):
+ * A failed call, in the feature's voice (web/components/ashtami-date/api.ts):
  * the server's own message when it sent one, else a plain line. No signal at
  * a pandal is normal, so that says so.
  */

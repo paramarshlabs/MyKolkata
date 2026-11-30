@@ -18,7 +18,7 @@ import { failure, NIGHT_DAYS, pujoDay } from './shared'
 import { CheckLine, DBtn, disp, glass, line, lineStrong, Pick, Problem, SIDE, text } from './ui'
 
 /*
- * The five steps (frontend/components/ashtami-date/Onboarding.tsx), each saved
+ * The five steps (web/components/ashtami-date/Onboarding.tsx), each saved
  * to /api/ashtami-date/me as it's done. `only` edits one step from "you" and
  * goes straight back.
  */

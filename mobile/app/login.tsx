@@ -13,7 +13,7 @@ import { API_URL, configured } from '../lib/env'
 import { colors, edge, radius, shadow } from '../lib/theme'
 
 /*
- * Sign in, the twin of frontend/app/(auth)/login (AuthStage + LoginForm,
+ * Sign in, the twin of web/app/(auth)/login (AuthStage + LoginForm,
  * styles/auth.css at phone width): the photograph as a short band on top, then
  * the medallion lockup, the sign-in / create-account switch and one Google
  * button on an Ink card. Both modes are the same Google sign-in; the switch only

@@ -1,6 +1,6 @@
 # /home redesign: handoff plan
 
-Branch: `home-redesign`. Read the code under `frontend/`; this file only says what's done, what's wrong, and what's next.
+Branch: `home-redesign`. Read the code under `web/`; this file only says what's done, what's wrong, and what's next.
 
 ## Direction (from the owner)
 
@@ -30,7 +30,7 @@ Branch: `home-redesign`. Read the code under `frontend/`; this file only says wh
   - `lib/live/feeds.ts`: the registry.
   - `app/api/cron/live/route.ts`: daily cron (in `vercel.json`); `?only=` limits it to named feeds. It takes anything due within 90 minutes, since Vercel fires a daily cron anywhere in its hour.
   - Every feed stays fresh for `LIVE_REFRESH_HOURS` (`.env.local`, 24 when unset); `on-this-day` is also fetched again when the date changes. The sections don't say when they were fetched.
-  - `npm run live:refresh -- youtube tonight` (in `frontend/`) fetches those feeds now, fresh or not; no names means every feed, `--due` only the stale ones, `--list` shows each feed's state without fetching (`scripts/live-refresh.ts`).
+  - `npm run live:refresh -- youtube tonight` (in `web/`) fetches those feeds now, fresh or not; no names means every feed, `--due` only the stale ones, `--list` shows each feed's state without fetching (`scripts/live-refresh.ts`).
   - Table: `LiveFeed` in `prisma/schema.prisma`, migration `prisma/migrations/20260929180000_live_feeds`.
 - **Feeds built:**
   - `sky`: Open-Meteo weather and air quality (`lib/live/sky.ts`).
@@ -60,7 +60,7 @@ Each feed goes in its own module in `lib/live/`, is registered in `feeds.ts`, ge
 
 ## Working notes
 
-- **Local preview without auth:** `frontend/app/dev-home/` is git-excluded via `.git/info/exclude` and exists only on this machine. `/dev-home?live=1` uses fixtures from `app/dev-home/fixtures.ts`; `&at=<ISO>` renders as of that moment; `&film=1` plays the entry film. Screenshots: `playwright-core` plus `/usr/bin/google-chrome` in headless mode.
+- **Local preview without auth:** `web/app/dev-home/` is git-excluded via `.git/info/exclude` and exists only on this machine. `/dev-home?live=1` uses fixtures from `app/dev-home/fixtures.ts`; `&at=<ISO>` renders as of that moment; `&film=1` plays the entry film. Screenshots: `playwright-core` plus `/usr/bin/google-chrome` in headless mode.
 - **Tests:** run all except `tests/ashtamiDate.test.mjs` (another session's work in progress). Two failures predate this branch: an emoji in `app/(main)/about-creator`, and the missing `.env.example`.
 - **Another session edits the same tree** (Ashtami Date: `prisma/schema.prisma`, `vercel.json`, `lib/ashtami-date`, and others). Stage only your own hunks.
 - House rules are enforced by `tests/brandCompliance.test.mjs`. The design bible is `docs/DESIGN.md`.

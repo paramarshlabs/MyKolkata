@@ -5,7 +5,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
  * Bengali as a switch, not a rewrite — the native twin of the web's
  * LanguageProvider. Screens keep writing English; the kit's <T> (and
  * useT() for placeholders and labels) swap in the Bengali from the web's own
- * dictionary (lib/i18n/bn.ts, copied verbatim from frontend/lib/i18n/bn.ts).
+ * dictionary (lib/i18n/bn.ts, copied verbatim from web/lib/i18n/bn.ts).
  * Text it has no Bengali for stays English. Pass noBn to <T> to opt out.
  */
 

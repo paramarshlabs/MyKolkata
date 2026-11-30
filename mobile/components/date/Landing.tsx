@@ -8,7 +8,7 @@ import { DBtn, disp, SIDE, text } from './ui'
 
 const pad = (n: number) => String(n).padStart(2, '0')
 
-/* One promise and one button, over the clock to Ashtami (frontend/components/ashtami-date/Landing.tsx). */
+/* One promise and one button, over the clock to Ashtami (web/components/ashtami-date/Landing.tsx). */
 export function Landing({ onStart }: { onStart: () => void }) {
   const left = useCountdown(ASHTAMI_ISO)
   const units: [string, string][] = left

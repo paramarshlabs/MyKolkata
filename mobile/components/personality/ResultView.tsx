@@ -25,7 +25,7 @@ import { ShareSheet, type ShareMode } from './ShareSheet'
 /*
  * The result: the hero, the glimpse, the story, the DNA, the people, what
  * you'd say, tuning, the plan, invites and keeping it. The twin of
- * frontend/components/pujo-personality/ResultView.tsx at phone width.
+ * web/components/pujo-personality/ResultView.tsx at phone width.
  */
 
 /* the only preferences the launch uses: the card's status, the plates' diet, and age */

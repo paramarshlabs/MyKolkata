@@ -2,7 +2,7 @@ import type { ArchetypeId } from './types'
 
 /*
  * The launch recommendations: editorial, curated per archetype, from
- * product-design/pujo-personality/06-recommendation-graph.md. Pujo 2026's
+ * docs/product-design/pujo-personality/06-recommendation-graph.md. Pujo 2026's
  * themes and timings are announced pandal by pandal after Mahalaya, so every
  * stop is re-checked before Shashthi, and the UI says so. Personalised ranking
  * over tagged places replaces this list in the next phase.

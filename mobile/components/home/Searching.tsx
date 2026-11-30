@@ -4,7 +4,7 @@ import { colors, fonts, radius } from '../../lib/theme'
 import { LiveHead } from './Heads'
 import { PulseChart, dayLabel, type TrendPoint } from './PulseChart'
 
-/* frontend/lib/live/searching.ts and trend.ts */
+/* web/lib/live/searching.ts and trend.ts */
 export type Trend = { keyword: string; geo: string; points: TrendPoint[] }
 export type Rising = { query: string; growth: string }
 export type Derby = { a: { name: string; share: number }; b: { name: string; share: number } }

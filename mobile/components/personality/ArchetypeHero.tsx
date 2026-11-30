@@ -48,7 +48,7 @@ function HeroGround({ ground, warm }: { ground: string; warm: boolean }) {
   )
 }
 
-/* The profile card as a band (frontend/components/pujo-personality/ArchetypeHero.tsx):
+/* The profile card as a band (web/components/pujo-personality/ArchetypeHero.tsx):
    the archetype's ground, the photo, the Bengali name leading, the Latin name following. */
 export function ArchetypeHero({ id, photo, result = false, reveal = false, voice = 'none', card, children }: Props) {
   const content = CONTENT[id]

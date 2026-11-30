@@ -18,7 +18,7 @@ import { colors, fonts } from '../../../../lib/theme'
 /*
  * One match's chat: who, the plan, the handle once it unlocks, messages that
  * vanish 24 hours after they're sent, and the composer pinned to the bottom.
- * Twin of frontend/app/(main)/experience/swipe/matches/[id]/ChatClient.tsx.
+ * Twin of web/app/(main)/experience/swipe/matches/[id]/ChatClient.tsx.
  * No Realtime on the phone, so it asks while on screen: every few seconds
  * while messages are arriving, backing off to half a minute when it's quiet.
  */

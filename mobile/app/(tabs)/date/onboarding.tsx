@@ -10,7 +10,7 @@ import { ashtami, type OwnProfile } from '../../../lib/ashtami'
 
 /*
  * The five steps of Find your Ashtami date, one at a time, each saved as it's
- * done (frontend/components/ashtami-date/Onboarding.tsx). ?only=<step> edits
+ * done (web/components/ashtami-date/Onboarding.tsx). ?only=<step> edits
  * one step from "you" on the deck, and a save goes back there.
  */
 export default function OnboardingScreen() {

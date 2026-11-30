@@ -10,7 +10,7 @@ import { ShiuliGlyph, Sticker } from './marks'
 import { disp, glass, line, lineStrong, text } from './ui'
 
 /*
- * One person, photo first (frontend/components/ashtami-date/DeckCard.tsx), with
+ * One person, photo first (web/components/ashtami-date/DeckCard.tsx), with
  * the physics of useSwipe.ts: the card follows the finger and leans with it;
  * let go past the line, or flick it, and it flies off at the speed it was
  * thrown; short of it, a spring pulls it home with a little overshoot. A tap

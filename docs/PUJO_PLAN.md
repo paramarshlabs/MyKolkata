@@ -1,6 +1,6 @@
 # /pujo: explore and plan together
 
-The route is `/pujo` (`frontend/app/(main)/pujo/`). This is the feature spec: what the Pujo data in Supabase holds, and everything people can do with it. The data was checked against the live database on 30 Sep 2026.
+The route is `/pujo` (`web/app/(main)/pujo/`). This is the feature spec: what the Pujo data in Supabase holds, and everything people can do with it. The data was checked against the live database on 30 Sep 2026.
 
 ## In one screen
 

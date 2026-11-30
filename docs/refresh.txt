@@ -1,6 +1,6 @@
 The "Updated … ago" stamps are gone from every live section on the landing page. Each feed now refreshes once every LIVE_REFRESH_HOURS (default 24), and there's a script to refresh feeds by name. Typecheck, lint and all the live-feed tests pass. I haven't run a real refresh: it spends Anakin credits and writes to the live Supabase table, so I left that first run for you.
 
-The script (run from frontend/):
+The script (run from web/):
 
 
 npm run live:refresh                        # every feed, now
@@ -12,7 +12,7 @@ Feed names are sky, tonight, searching, adda, youtube, cricket and on-this-day. 
 What changed
 
 No "last updated": the stamp is removed from LiveHead.tsx and its style. I also removed the cricket strip's "Score at 3:40 pm", since that is a last-updated label too.
-One interval in .env: I added LIVE_REFRESH_HOURS=24 to frontend/.env.local. Fractions work, 0 means refresh after every view, and it falls back to 24 if unset. It's read in refresh.ts and replaces the old per-feed timings of 20 minutes to 12 hours.
+One interval in .env: I added LIVE_REFRESH_HOURS=24 to web/.env.local. Fractions work, 0 means refresh after every view, and it falls back to 24 if unset. It's read in refresh.ts and replaces the old per-feed timings of 20 minutes to 12 hours.
 "On this day": it still refreshes when the date changes. Otherwise it would disappear for most of each day, because the section hides anything that isn't today's.
 Daily cron: on Vercel's Hobby plan, the daily job can fire at any point within its hour. A 24-hour-old fetch can then look a few minutes too new and get skipped. The cron now also takes anything due within the next 90 minutes (route.ts).
 For the script: the database side moved out of server.ts into store.ts, because server.ts can't be loaded outside Next.

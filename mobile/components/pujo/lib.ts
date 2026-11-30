@@ -155,7 +155,7 @@ export const directionsUrl = (destination: LatLng) =>
   `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(at(destination))}&travelmode=walking`
 
 /* --------------------------------------------------- Durga Puja 2026 -- */
-/* the dates move every year with the lunar calendar: frontend/lib/pujo.ts is the source */
+/* the dates move every year with the lunar calendar: web/lib/pujo.ts is the source */
 
 export const MAHALAYA = '2026-10-10T00:00:00+05:30'
 

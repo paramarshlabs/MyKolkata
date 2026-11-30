@@ -10,7 +10,7 @@ import { colors } from '../../../lib/theme'
 
 /*
  * Your matches, newest conversation first, each with its plan and whose move
- * it is. Twin of frontend/app/(main)/experience/swipe/matches/MatchesClient.tsx.
+ * it is. Twin of web/app/(main)/experience/swipe/matches/MatchesClient.tsx.
  */
 export default function Matches() {
   const router = useRouter()

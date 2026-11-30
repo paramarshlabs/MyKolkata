@@ -2,7 +2,7 @@ import { kolkataMinutes } from './when'
 
 /*
  * The hero's line about the sky, worked out rather than fetched: sunrise,
- * sunset and the moon's phase (frontend/lib/home/astro.ts and sky.ts). The web
+ * sunset and the moon's phase (web/lib/home/astro.ts and sky.ts). The web
  * adds the weather and the air from its live sky feed; no API route serves
  * that feed yet, so — as the web does when the feed is missing — the line
  * simply leaves them out, and the hero is never the rain photograph.

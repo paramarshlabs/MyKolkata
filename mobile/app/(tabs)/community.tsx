@@ -15,7 +15,7 @@ import { colors, edge, radius, shadow } from '../../lib/theme'
  * story wall (a story lives for 24 hours). Signed-in readers learn which
  * stories are theirs and can edit or delete them; posting needs a sign-in,
  * which the app's gate has already taken care of. Twin of
- * frontend/app/(main)/community/CommunityClient.tsx.
+ * web/app/(main)/community/CommunityClient.tsx.
  */
 
 export type { PublicStory }
