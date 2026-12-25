@@ -3,9 +3,16 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-<title>My Kolkata — the city, in your pocket</title>
+<title>My Kolkata - the city, in your pocket</title>
 <meta name="description" content="Every pujo on one map, the city's news and adda, the nine Pujo personalities and the Ashtami date. My Kolkata for Android." />
 <meta name="theme-color" content="#0d1012" />
+<!-- the card WhatsApp, Instagram and X show when the link is shared -->
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://mykolkatalanding.vercel.app/" />
+<meta property="og:title" content="My Kolkata - the city, in your pocket" />
+<meta property="og:description" content="Every pujo on one map, the city's news and adda, and the nine Pujo personalities. Free for Android." />
+<meta property="og:image" content="https://mykolkatalanding.vercel.app/assets/img/og.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" type="image/png" href="assets/img/micon.png" />
 <link rel="preload" href="assets/fonts/clear-sans-display.woff2" as="font" type="font/woff2" crossorigin />
 <link rel="preload" href="assets/fonts/clear-sans-text.woff2" as="font" type="font/woff2" crossorigin />
@@ -58,7 +65,7 @@ b, strong { font-weight: 400; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
 /* ---------------------------------------------------------------- type -- */
-.title { font-family: var(--mk-display); font-weight: 400; color: var(--mk-white); font-size: clamp(52px, 8.2vw, 124px); line-height: 0.92; letter-spacing: -0.045em; margin: 0; }
+.title { font-family: var(--mk-display); font-weight: 400; color: var(--mk-white); font-size: clamp(52px, min(8.2vw, 14vh), 124px); line-height: 0.92; letter-spacing: -0.045em; margin: 0; }
 .display { font-family: var(--mk-display); font-weight: 400; color: var(--mk-white); font-size: clamp(36px, 6.4vw, 72px); line-height: 1; letter-spacing: -0.035em; margin: 0; }
 .h3 { font-family: var(--mk-display); font-weight: 400; color: var(--mk-white); font-size: clamp(20px, 2.6vw, 26px); line-height: 1.2; letter-spacing: -0.01em; margin: 0; }
 .lede { font-size: clamp(16px, 2vw, 19px); line-height: 1.65; color: var(--mk-pearl); margin: 0; max-width: 46ch; }
@@ -81,6 +88,21 @@ b, strong { font-weight: 400; }
 .btn:hover .arrow { transform: translateX(4px); }
 .btn svg { width: 18px; height: 18px; flex: none; }
 
+/* the one thing to press: plain crimson */
+.btn--download { background: var(--mk-crimson); color: var(--mk-white); }
+.btn--download:hover { background: var(--mk-ruby); }
+.btn--download svg { animation: nudge 1.7s ease-in-out infinite; }
+.btn--lg { min-height: 62px; padding: 16px 36px; border-radius: 12px; font-size: 21px; }
+.btn--lg svg { width: 24px; height: 24px; }
+@keyframes nudge { 50% { transform: translateY(3px); } }
+
+/* not yet: quiet on purpose, and not a link until the listing exists */
+.soon { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 9px 14px; border-radius: 8px; border: 1px dashed rgba(242, 241, 237, 0.2); font-size: 13.5px; line-height: 1.2; color: var(--mk-ash); white-space: nowrap; }
+.soon svg { width: 14px; height: 14px; flex: none; }
+.get { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+/* wide screens already say it in the nav */
+@media (min-width: 521px) { .get .soon { display: none; } }
+
 /* ---------------------------------------------------------- navigation -- */
 /* §9.4: floating glass — saturate() lets colour bleed through, the inset edge is the lit pane */
 .nav {
@@ -102,14 +124,17 @@ b, strong { font-weight: 400; }
 .nav-links a::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 14px; height: 2px; margin-left: -7px; background: var(--mk-crimson); transform: scaleX(0); transition: transform 200ms var(--mk-ease-out); }
 .nav-links a:hover { color: var(--mk-white); }
 .nav-links a:hover::after { transform: scaleX(1); }
-.nav .btn { margin-left: auto; padding: 10px 18px; font-size: 15px; }
-.nav-links + .btn { margin-left: 0; }
-.short { display: none; }
-@media (max-width: 899px) { .nav-links { display: none; } }
+/* one slot: the quiet Play note while a download button is on screen, the button once it isn't */
+.nav-end { display: grid; justify-items: end; align-items: center; margin-left: auto; }
+.nav-end > * { grid-area: 1 / 1; transition: opacity 240ms var(--mk-ease-in-out), visibility 240ms; }
+.nav-end .btn { padding: 10px 18px; font-size: 15px; }
+.nav-links + .nav-end { margin-left: 0; }
+.nav.has-cta .nav-end .btn, .nav:not(.has-cta) .nav-end .soon { opacity: 0; visibility: hidden; }
+@media (max-width: 899px) { .nav-links { display: none; } .nav-links + .nav-end { margin-left: auto; } }
 @media (max-width: 520px) {
   .nav { height: 58px; gap: 12px; }
-  .nav .btn { padding: 9px 14px; font-size: 14px; }
-  .long { display: none; } .short { display: inline; }
+  .nav-end .btn { padding: 9px 14px; font-size: 14px; }
+  .nav-end .soon { display: none; }
 }
 
 /* --------------------------------------------------------------- hero -- */
@@ -120,13 +145,12 @@ b, strong { font-weight: 400; }
 .hero-grid { display: grid; grid-template-columns: 1fr minmax(320px, 1.35fr) 1fr; align-items: center; gap: clamp(24px, 3vw, 48px); margin-top: clamp(8px, 1.5vw, 20px); }
 .hero-left, .hero-right { display: flex; flex-direction: column; gap: 24px; }
 .hero-right { align-self: end; padding-bottom: clamp(24px, 6vw, 96px); }
-.hero-left { align-self: start; padding-top: clamp(16px, 4vw, 64px); }
+.hero-left { align-self: start; padding-top: clamp(8px, 2vw, 32px); }
 .faces { display: flex; align-items: center; }
 .faces img { width: 46px; height: 46px; border-radius: 999px; object-fit: cover; border: 2px solid var(--mk-obsidian); margin-left: -12px; filter: saturate(1.06) contrast(1.1); }
 .faces img:first-child { margin-left: 0; }
 .faces span { margin-left: -12px; width: 46px; height: 46px; border-radius: 999px; border: 2px solid var(--mk-obsidian); background: var(--mk-slate); display: grid; place-items: center; font-family: var(--mk-display); font-size: 13px; color: var(--mk-white); }
 .stat-number { margin: 0; font-family: var(--mk-display); font-size: clamp(36px, 4vw, 52px); line-height: 1; letter-spacing: -0.03em; color: var(--mk-white); font-variant-numeric: tabular-nums; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
 
 /* the stage: a phone between a dhak and lotuses, on a bordeaux breath */
 .stage { position: relative; display: grid; place-items: center; min-height: clamp(440px, 42vw, 600px); }
@@ -151,6 +175,12 @@ b, strong { font-weight: 400; }
   .stage { order: -1; min-height: 0; padding: 24px 0 8px; }
   .hero-left, .hero-right { padding: 0; align-self: stretch; }
 }
+/* phones: headline, download, then the picture. The button must be on the first screen */
+@media (max-width: 899px) {
+  .hero-left { display: contents; }
+  .get { order: -2; align-items: stretch; margin-top: 8px; }
+  .get .soon { align-self: center; }
+}
 
 /* the title sequence (§11.3): letterbox bars retract, the title rises 12px. Once. */
 .letterbox { position: fixed; left: 0; right: 0; height: 12vh; background: #050607; z-index: 60; pointer-events: none; transition: transform 900ms var(--mk-ease-in-out); }
@@ -169,18 +199,18 @@ b, strong { font-weight: 400; }
 
 /* ------------------------------------------------- the banner + caption -- */
 /* §9.2 scrim discipline; §9.6 the caption: a tick, two lines, the indent is the device */
-.banner { position: relative; overflow: hidden; aspect-ratio: 2.39 / 1; min-height: 420px; max-height: 760px; display: flex; align-items: flex-end; background: var(--mk-ink); }
-.banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 60%; filter: saturate(0.95) contrast(1.12); }
+.banner { position: relative; overflow: hidden; width: 100%; aspect-ratio: 2.39 / 1; min-height: 420px; max-height: 760px; display: flex; align-items: flex-end; background: var(--mk-ink); }
+.banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 38%; filter: saturate(0.95) contrast(1.12); }
 .banner::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(13, 16, 18, 0.88) 0%, rgba(13, 16, 18, 0.5) 45%, transparent 78%), linear-gradient(0deg, var(--mk-obsidian) 0%, transparent 40%); }
 .cap { position: relative; z-index: 1; margin: 0 0 clamp(32px, 6vw, 80px); padding-left: 20px; border-left: 3px solid var(--mk-crimson); }
 .cap-1 { font-size: clamp(17px, 2vw, 21px); color: var(--mk-pearl); margin: 0; }
 .cap-2 { font-family: var(--mk-display); font-size: clamp(24px, 3vw, 30px); line-height: 1.25; letter-spacing: -0.01em; color: var(--mk-blush); margin: 4px 0 0 32px; max-width: 22ch; }
 @media (max-width: 767px) { .banner { aspect-ratio: 4 / 5; max-height: none; } }
 
-/* film strip: a row of shots, snapping (§9.3 rows) */
-.strip { scroll-padding-inline: var(--mk-edge); display: grid; grid-auto-flow: column; grid-auto-columns: clamp(200px, 22vw, 300px); gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 12px var(--mk-edge); background: #070909; scrollbar-width: none; }
+/* film strip: a looping row of shots that travels with the page scroll (§9.3 rows) */
+.strip { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(200px, 22vw, 300px); gap: 12px; overflow-x: auto; padding: 12px 0; background: #070909; scrollbar-width: none; }
 .strip::-webkit-scrollbar { display: none; }
-.strip figure { margin: 0; scroll-snap-align: start; aspect-ratio: 4 / 5; overflow: hidden; }
+.strip figure { margin: 0; aspect-ratio: 4 / 5; overflow: hidden; }
 .strip img { width: 100%; height: 100%; object-fit: cover; filter: saturate(1.06) contrast(1.18) brightness(1.02); }
 
 /* ------------------------------------------------------- content cards -- */
@@ -218,11 +248,25 @@ b, strong { font-weight: 400; }
 .phones .phone[data-pos="1"] { transform: translateX(62%) scale(0.86) rotate(4deg); z-index: 2; filter: brightness(0.6); }
 .phones .phone[data-pos="2"] { transform: translateX(-62%) scale(0.86) rotate(-4deg); z-index: 1; filter: brightness(0.6); }
 @media (max-width: 899px) { .how-grid { grid-template-columns: 1fr; } .phones { order: -1; } }
+/* wide screens: the section holds while scrolling fans the back screens out from behind the front one (--open, 0 to 1, set by script) */
+@media (min-width: 900px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  .how { height: 220vh; padding: 0; }
+  .how > .wrap { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; justify-content: center; padding-top: 80px; }
+  .how .how-grid { margin-top: 32px; }
+  .phones { min-height: min(640px, 100vh - 250px); }
+  .phones .phone { width: min(clamp(180px, 18vw, 260px), (100vh - 250px) * 9 / 19.5); }
+  .phones .phone[data-pos="1"], .phones .phone[data-pos="2"] {
+    transform: translateX(calc(var(--dir) * var(--open, 0) * 62%)) scale(0.86) rotate(calc(var(--dir) * var(--open, 0) * 4deg));
+    opacity: min(1, var(--open, 0) * 4);
+  }
+  .phones .phone[data-pos="1"] { --dir: 1; }
+  .phones .phone[data-pos="2"] { --dir: -1; }
+}
 
 /* ------------------------------------------------------------ the nine -- */
-/* scroll-padding keeps the snapped first card on the page margin, not the screen edge */
-.nine { scroll-padding-inline: var(--mk-edge); display: grid; grid-auto-flow: column; grid-auto-columns: clamp(240px, 24vw, 320px); gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; margin-top: clamp(40px, 5vw, 64px); padding: 8px var(--mk-edge) 24px; scrollbar-width: thin; scrollbar-color: rgba(242, 241, 237, 0.2) transparent; }
-.arche { scroll-snap-align: start; }
+/* a looping row, like the film strip */
+.nine { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(240px, 24vw, 320px); gap: 24px; overflow-x: auto; margin-top: clamp(40px, 5vw, 64px); padding: 8px var(--mk-edge) 24px; scrollbar-width: none; }
+.nine::-webkit-scrollbar { display: none; }
 .arche-media { position: relative; overflow: hidden; border-radius: 14px; aspect-ratio: 4 / 5; box-shadow: var(--mk-shadow-card); background: var(--mk-ink); }
 .arche-media img { width: 100%; height: 100%; object-fit: cover; filter: saturate(1.06) contrast(1.15); transition: transform 220ms var(--mk-ease-in-out); }
 .arche-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(10, 13, 14, 0.88), rgba(38, 10, 14, 0.2) 45%, transparent 70%); }
@@ -245,10 +289,15 @@ b, strong { font-weight: 400; }
 /* ------------------------------------------------------------ closing -- */
 .closing { position: relative; overflow: hidden; background: radial-gradient(760px 460px at 18% 32%, rgba(113, 0, 20, 0.28), transparent 62%), var(--mk-obsidian); }
 /* §6 the ground: the kolka reference sheet at a whisper, if you can describe it it's too strong */
-.closing::before { content: ''; position: absolute; right: -6%; top: 50%; width: min(720px, 70vw); aspect-ratio: 1; transform: translateY(-50%); background: url('assets/img/kolka-reference.webp') center / cover; opacity: 0.05; mix-blend-mode: screen; pointer-events: none; }
+.closing::before { content: ''; position: absolute; right: -6%; top: 50%; width: min(720px, 70vw); aspect-ratio: 1; transform: translateY(-50%); background: url('assets/img/kolka-reference.webp') center / cover; opacity: 0.05; mix-blend-mode: screen; pointer-events: none; -webkit-mask-image: radial-gradient(closest-side, black 55%, transparent); mask-image: radial-gradient(closest-side, black 55%, transparent); }
 .closing-inner { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 24px; }
 .closing .medallion { width: clamp(96px, 12vw, 140px); height: auto; }
 .closing [lang="bn"].big { font-size: clamp(30px, 4.4vw, 48px); font-variation-settings: 'wght' 600; color: var(--mk-pearl); line-height: 1.5; margin: 0; }
+.closing-get { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; margin-top: 8px; }
+/* sideloading takes three taps; say what they are */
+.install { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; width: 100%; max-width: 920px; margin: 24px 0 0; padding: 0; list-style: none; counter-reset: install; }
+.install li { counter-increment: install; padding: 20px; border-radius: 14px; border: 1px solid rgba(242, 241, 237, 0.12); background: rgba(20, 24, 25, 0.7); font-size: 15px; line-height: 1.55; }
+.install li::before { content: counter(install); display: grid; place-items: center; width: 30px; height: 30px; margin-bottom: 12px; border-radius: 999px; background: var(--mk-slate); font-family: var(--mk-display); font-size: 15px; color: var(--mk-white); }
 
 /* ------------------------------------------------------------- footer -- */
 .laalpaar { display: block; width: 100%; height: 22px; }
@@ -274,6 +323,7 @@ b, strong { font-weight: 400; }
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="sprig" viewBox="0 0 40 104"><path fill="#d72638" d="M20 4 C13 22 8 34 8 43 C8 51 13 56 20 56 C27 56 32 51 32 43 C32 34 27 22 20 4 Z" /><circle fill="#d72638" cx="20" cy="74" r="5.5" /><circle fill="#d72638" cx="20" cy="92" r="3.5" /></symbol>
   <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="M5.2 3.1c-.4.3-.7.8-.7 1.4v15c0 .6.3 1.1.7 1.4l8.3-8.9Zm9.8 7.4 2.6-2.8L7.4 2.2c-.3-.2-.7-.2-1 0Zm0 3 -8.6 8.4c.3.2.7.2 1 0l10.2-5.6Zm1.2-1.4 2.9 3.1 2.4-1.3c.9-.5.9-1.9 0-2.4l-2.4-1.3Z" /></symbol>
+  <symbol id="get" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M12 4v11m-5-5 5 5 5-5M5 20h14" /></symbol>
   <symbol id="plus" viewBox="0 0 24 24"><path fill="none" stroke-width="1.75" stroke-linecap="round" d="M12 5v14M5 12h14" /></symbol>
 </svg>
 
@@ -289,10 +339,10 @@ b, strong { font-weight: 400; }
     <a href="#nine">The nine</a>
     <a href="#questions">Questions</a>
   </nav>
-  <a class="btn btn--primary js-play" href="#">
-    <svg aria-hidden="true"><use href="#play" /></svg>
-    <span class="long">Download on Google Play</span><span class="short">Google Play</span>
-  </a>
+  <div class="nav-end">
+    <span class="soon"><svg aria-hidden="true"><use href="#play" /></svg>Soon on Google Play</span>
+    <a class="btn btn--download" href="https://github.com/paramarshlabs/MyKolkata/releases" rel="noopener"><svg aria-hidden="true"><use href="#get" /></svg>Download</a>
+  </div>
 </header>
 
 <main id="top">
@@ -306,7 +356,11 @@ b, strong { font-weight: 400; }
 
       <div class="hero-grid">
         <div class="hero-left rise">
-          <p class="lede">Kolkata's guide for every day of the year, and for the five days that matter most.</p>
+          <div class="get">
+            <p class="lede">Kolkata's guide for every day of the year, and for the five days that matter most.</p>
+            <a class="btn btn--download btn--lg js-cta" href="https://github.com/paramarshlabs/MyKolkata/releases" rel="noopener"><svg aria-hidden="true"><use href="#get" /></svg>Download it now</a>
+            <span class="soon"><svg aria-hidden="true"><use href="#play" /></svg>Soon on Google Play</span>
+          </div>
           <p class="bn-line hero-bn" lang="bn">আমার শহর, আমার ভালোবাসা</p>
           <div>
             <div class="faces" aria-hidden="true">
@@ -328,9 +382,6 @@ b, strong { font-weight: 400; }
 
         <div class="hero-right rise">
           <p class="lede">The pujo map, the city's news and adda, the nine Pujo personalities and the Ashtami date. In English, and in বাংলা with one tap.</p>
-          <div class="hero-actions">
-            <a class="btn btn--secondary" href="https://mykolkata.vercel.app">Open it in your browser</a>
-          </div>
         </div>
       </div>
     </div>
@@ -453,7 +504,7 @@ b, strong { font-weight: 400; }
         <details><summary>Is My Kolkata free?<svg aria-hidden="true"><use href="#plus" /></svg></summary>
           <p>Yes. Everything in the app is free to use.</p></details>
         <details><summary>Is it on iPhone?<svg aria-hidden="true"><use href="#plus" /></svg></summary>
-          <p>Android comes first, on Google Play. On an iPhone, open <a href="https://mykolkata.vercel.app" style="text-decoration:underline">mykolkata.vercel.app</a> in Safari: it's the same city, the same account.</p></details>
+          <p>Android comes first: <a href="https://github.com/paramarshlabs/MyKolkata/releases" style="text-decoration:underline">download the APK</a> today, with Google Play on the way. On an iPhone, open <a href="https://mykolkata.vercel.app" style="text-decoration:underline">mykolkata.vercel.app</a> in Safari: it's the same city, the same account.</p></details>
         <details><summary>Do I need an account?<svg aria-hidden="true"><use href="#plus" /></svg></summary>
           <p>You sign in with Google. Your quiz answers stay on your phone; signed in, your result follows you to the web too.</p></details>
         <details><summary>Can I read it in Bengali?<svg aria-hidden="true"><use href="#plus" /></svg></summary>
@@ -472,7 +523,14 @@ b, strong { font-weight: 400; }
       <svg class="medallion" id="medallion" viewBox="0 0 240 240" aria-hidden="true"></svg>
       <p class="big" lang="bn">পুজোয় বাড়ি ফিরছ তো?</p>
       <h2 id="closing-title" class="display">Welcome home.</h2>
-      <a class="btn btn--secondary js-play" href="#"><svg aria-hidden="true"><use href="#play" /></svg>Get it on Google Play</a>
+      <div class="closing-get">
+        <a class="btn btn--download btn--lg js-cta" href="https://github.com/paramarshlabs/MyKolkata/releases" rel="noopener"><svg aria-hidden="true"><use href="#get" /></svg>Download it now</a>
+      </div>
+      <ol class="install">
+        <li>Tap Download it now. It opens our releases page on GitHub.</li>
+        <li>Under the newest version, tap the file ending in .apk.</li>
+        <li>Open the file. If Android asks, allow your browser to install apps.</li>
+      </ol>
     </div>
   </section>
 </main>
@@ -491,6 +549,7 @@ b, strong { font-weight: 400; }
         <span><span class="lockup-latin">MY KOLKATA</span><span class="lockup-bn" lang="bn">আমার কলকাতা</span></span>
       </a>
       <nav class="footer-links" aria-label="Footer">
+        <a href="https://github.com/paramarshlabs/MyKolkata/releases">Download</a>
         <a href="https://mykolkata.vercel.app">Web app</a>
         <a href="https://www.instagram.com/mykolkata._/">Instagram</a>
         <a href="https://mykolkata.vercel.app/privacy">Privacy</a>
@@ -502,9 +561,8 @@ b, strong { font-weight: 400; }
 </footer>
 
 <script>
-/* The Play Store listing: the app's package id (mobile/app.json). */
-const PLAY_URL = 'https://play.google.com/store/apps/details?id=in.paramarshlabs.mykolkata'
-document.querySelectorAll('.js-play').forEach((a) => { a.href = PLAY_URL; a.rel = 'noopener' })
+/* When the Play listing is live, the .soon notes can link to
+   https://play.google.com/store/apps/details?id=in.paramarshlabs.mykolkata */
 document.getElementById('year').textContent = new Date().getFullYear()
 
 /* §11.3 the one unrequested motion: the letterbox retracts and the title rises, once */
@@ -517,6 +575,14 @@ const nav = document.getElementById('nav')
 const onScroll = () => nav.classList.toggle('is-scrolled', scrollY > 80)
 addEventListener('scroll', onScroll, { passive: true }); onScroll()
 
+/* the nav only shows its download button when neither big one is on screen */
+const onScreen = new Set()
+const watch = new IntersectionObserver((entries) => {
+  entries.forEach((e) => e.isIntersecting ? onScreen.add(e.target) : onScreen.delete(e.target))
+  nav.classList.toggle('has-cta', onScreen.size > 0)
+})
+document.querySelectorAll('.js-cta').forEach((a) => watch.observe(a))
+
 /* how it works: the chosen step brings its screen forward */
 const steps = [...document.querySelectorAll('.step button')]
 const phones = [...document.querySelectorAll('.phones .phone')]
@@ -525,6 +591,43 @@ steps.forEach((step) => step.addEventListener('click', () => {
   steps.forEach((s) => s.setAttribute('aria-pressed', String(s === step)))
   phones.forEach((p) => { p.dataset.pos = String((Number(p.dataset.screen) - n + 3) % 3) })
 }))
+
+/* the back screens fan out with the scroll; the last fifth holds them there before the page moves on */
+const how = document.getElementById('how')
+const spread = () => {
+  const { top, height } = how.getBoundingClientRect()
+  const open = Math.min(1, Math.max(0, -top / ((height - innerHeight) * 0.8)))
+  how.style.setProperty('--open', open.toFixed(3))
+}
+addEventListener('scroll', spread, { passive: true }); addEventListener('resize', spread); spread()
+
+/* the looping rows: scrolling down carries the cards left to right. Three sets of them, and the
+   position stays around the middle one, so neither end is ever reached (swiping loops too) */
+const still = matchMedia('(prefers-reduced-motion: reduce)')
+const loopRow = (row) => {
+  const cards = [...row.children]
+  for (let i = 0; i < 2; i++) cards.forEach((card) => {
+    const copy = card.cloneNode(true)
+    copy.setAttribute('aria-hidden', 'true')
+    row.append(copy)
+  })
+  const setWidth = () => row.children[cards.length].offsetLeft - cards[0].offsetLeft
+  const loop = (x) => { const w = setWidth(); return w / 2 + ((x - w / 2) % w + w) % w }
+  let rowX = row.scrollLeft = setWidth()
+  let lastY = scrollY
+  addEventListener('scroll', () => {
+    const dy = scrollY - lastY
+    lastY = scrollY
+    if (still.matches) return
+    if (Math.abs(row.scrollLeft - rowX) > 2) rowX = row.scrollLeft /* it was swiped */
+    rowX = row.scrollLeft = loop(rowX - dy * 0.5)
+  }, { passive: true })
+  row.addEventListener('scroll', () => {
+    const x = loop(row.scrollLeft)
+    if (Math.abs(x - row.scrollLeft) > 2) row.scrollLeft = x
+  }, { passive: true })
+}
+loopRow(document.querySelector('.strip'))
 
 /* the nine (docs/pictures, names from the personality model) */
 const NINE = [
@@ -546,6 +649,8 @@ document.getElementById('nine-row').innerHTML = NINE.map(([id, name, bn, line]) 
     </div>
     <p class="arche-line">${line}</p>
   </article>`).join('')
+
+loopRow(document.getElementById('nine-row')) /* once its cards exist */
 
 /* §5 the medallion — filled, Pearl body, the one Crimson disc. Same geometry as web/components/brand/kolka.tsx */
 const petal = (L, w) => `M0 0 C${-w} ${-0.34 * L} ${-w} ${-0.72 * L} 0 ${-L} C${w} ${-0.72 * L} ${w} ${-0.34 * L} 0 0 Z`
