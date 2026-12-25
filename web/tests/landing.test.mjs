@@ -17,7 +17,15 @@ test('the landing page does not link to a Play listing that does not exist yet',
 })
 
 test('every image and font the landing page names is in the folder', () => {
-  const named = [...html.matchAll(/(?:src|href|content)="(?:https:\/\/mykolkatalanding\.vercel\.app\/)?(assets\/[^"$]+)"|url\('(assets\/[^']+)'\)/g)]
+  const named = [...html.matchAll(/(?:src|href|content)="(?:https:\/\/www\.mykolkata\.life\/)?(assets\/[^"$]+)"|url\('(assets\/[^']+)'\)/g)]
   assert.ok(named.length > 10)
   for (const [, attribute, css] of named) assert.ok(existsSync(new URL(attribute ?? css, landing)), attribute ?? css)
+})
+
+test('old web app links on the landing domain are forwarded to the web app', () => {
+  const [redirect] = JSON.parse(readFileSync(new URL('vercel.json', landing), 'utf8')).redirects
+  const source = new RegExp(`^/${redirect.source.slice('/:path('.length, -1)}$`)
+  for (const path of ['/privacy', '/delete-account', '/share', '/auth/callback']) assert.match(path, source)
+  for (const path of ['/', '/assets/img/og.jpg']) assert.doesNotMatch(path, source)
+  assert.equal(redirect.destination, 'https://mykolkata.vercel.app/:path')
 })
