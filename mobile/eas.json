@@ -4,15 +4,32 @@
     "appVersionSource": "local"
   },
   "build": {
-    "preview": {
-      "distribution": "internal",
-      "android": {
-        "buildType": "apk"
-      },
+    "base": {
       "env": {
         "EXPO_PUBLIC_API_URL": "https://mykolkata.vercel.app",
         "EXPO_PUBLIC_SUPABASE_URL": "https://dlyzhtemldbnevcgoadj.supabase.co",
         "EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_9dcNIr8ZRdRGCjfV8MiAPQ_SmgW2hAi"
+      }
+    },
+    "preview": {
+      "extends": "base",
+      "distribution": "internal",
+      "android": {
+        "buildType": "apk"
+      }
+    },
+    "production": {
+      "extends": "base",
+      "android": {
+        "buildType": "app-bundle"
+      }
+    }
+  },
+  "submit": {
+    "production": {
+      "android": {
+        "track": "internal",
+        "releaseStatus": "draft"
       }
     }
   }

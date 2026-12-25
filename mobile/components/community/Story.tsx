@@ -95,15 +95,18 @@ export function FormError({ children }: { children: string | null }) {
 
 /* Its author can edit it in place or delete it; an edit never moves the
    24 hours, which run from the first post. */
-export function StoryCard({ story, onSaved, onDeleted }: {
+export function StoryCard({ story, onSaved, onDeleted, onBlocked }: {
   story: PublicStory
   onSaved: (story: PublicStory) => void
   onDeleted: (id: string) => void
+  onBlocked: () => void
 }) {
   const [mode, setMode] = useState<'view' | 'edit' | 'confirm'>('view')
   const [draft, setDraft] = useState<Draft>({ title: story.title, content: story.story, link: story.externalUrl ?? '' })
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [blocking, setBlocking] = useState(false)
+  const [reported, setReported] = useState(false)
 
   const switchTo = (next: typeof mode) => {
     if (next === 'edit') setDraft({ title: story.title, content: story.story, link: story.externalUrl ?? '' })
@@ -146,6 +149,25 @@ export function StoryCard({ story, onSaved, onDeleted }: {
     }
   }
 
+  /* someone else's story: put it in front of a person, or stop seeing its writer */
+  const flag = async (action: 'report' | 'block') => {
+    setBusy(true)
+    setError(null)
+    try {
+      /* gone already: nothing left to do about it */
+      await api(`/stories/${encodeURIComponent(story.id)}/${action}`, { method: 'POST' }).catch((e) => {
+        if (e instanceof ApiError && e.status === 404) return null
+        throw e
+      })
+      if (action === 'block') onBlocked()
+      else setReported(true)
+    } catch (e) {
+      setError(e instanceof Error ? e.message : 'That didn’t go through. Try again.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
   if (mode === 'edit') {
     return (
       <Panel style={{ gap: 12 }}>
@@ -178,6 +200,22 @@ export function StoryCard({ story, onSaved, onDeleted }: {
         <View style={s.actions}>
           <Btn kind="text" label="Edit" onPress={() => switchTo('edit')} />
           <Btn kind="text" label="Delete" onPress={() => switchTo('confirm')} />
+        </View>
+      )) : null}
+      {!story.mine ? (blocking ? (
+        <View style={s.confirm} accessibilityLabel="Block this writer?">
+          <T variant="caption">Block this writer? You won&apos;t see their stories again, and they won&apos;t be told.</T>
+          <View style={s.actions}>
+            <Btn label="Block writer" onPress={() => void flag('block')} disabled={busy} />
+            <Btn kind="text" label="Cancel" onPress={() => setBlocking(false)} disabled={busy} />
+          </View>
+        </View>
+      ) : (
+        <View style={s.actions}>
+          {reported
+            ? <T variant="caption">Reported. A person will look at it.</T>
+            : <Btn kind="text" label="Report" onPress={() => void flag('report')} disabled={busy} />}
+          <Btn kind="text" label="Block writer" onPress={() => setBlocking(true)} />
         </View>
       )) : null}
       <FormError>{error}</FormError>

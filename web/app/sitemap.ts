@@ -17,5 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     page('/kaash-phool', 0.5, 'yearly'),
     page('/privacy', 0.3, 'yearly', new Date(LEGAL_UPDATED)),
     page('/terms', 0.3, 'yearly', new Date(LEGAL_UPDATED)),
+    page('/child-safety', 0.3, 'yearly', new Date(LEGAL_UPDATED)),
+    page('/delete-account', 0.3, 'yearly', new Date(LEGAL_UPDATED)),
   ]
 }

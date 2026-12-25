@@ -51,7 +51,9 @@ export default function PrivacyPage() {
               A story on the Contribute page is its title, its text, an optional link, and the time you posted and
               last edited it. It is stored with your account ID so that only you can edit or delete it. Other people
               see the story, but never your name or email. A story leaves the wall 24 hours after you first post it,
-              and we delete it from our database within a day after that. You can delete it yourself before then.
+              and we delete it from our database within a day after that. You can delete it yourself before then. If
+              you report a story, we keep a copy of it with your report for a person to review, for up to 180 days. If
+              you block its writer, we keep that block, which also hides you from each other in Find your Ashtami date.
             </p>
 
             <h3>Experiences feedback</h3>
@@ -200,7 +202,7 @@ export default function PrivacyPage() {
           <section aria-labelledby="keep">
             <h2 id="keep" className="mk-h3">How long we keep it</h2>
             <ul>
-              <li>Your account: until you ask us to delete it.</li>
+              <li>Your account: until you <Link href="/delete-account">delete it</Link>.</li>
               <li>Stories: 24 hours on the wall, then deleted within a day.</li>
               <li>A Pujo saved to your account: until you delete it from your result page, or delete your account.</li>
               <li>
@@ -222,8 +224,8 @@ export default function PrivacyPage() {
               protection authority.
             </p>
             <p>
-              To do any of this, including deleting your account, email {mail} from the address you sign in with.
-              We&apos;ll reply within 30 days. If you&apos;re not happy with our answer, you can complain to the Data
+              You can <Link href="/delete-account">delete your account</Link> yourself from your profile. To do any of
+              the rest, email {mail} from the address you sign in with. We&apos;ll reply within 30 days. If you&apos;re not happy with our answer, you can complain to the Data
               Protection Board of India.
             </p>
           </section>

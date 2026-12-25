@@ -31,6 +31,9 @@ function memoryRepository(rows = []) {
       const row = rows.find((r) => r.id === storyId && r.authorId === authorId && r.expiresAt > now)
       return row ? Object.assign(row, data) : null
     },
+    async blockedBy() {
+      return []
+    },
     async deleteOwn(storyId, authorId) {
       const index = rows.findIndex((r) => r.id === storyId && r.authorId === authorId)
       if (index < 0) return false

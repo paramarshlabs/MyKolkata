@@ -13,7 +13,7 @@ export function SiteFooter() {
     <View style={s.footer}>
       <T noBn style={s.owner}>© {new Date().getFullYear()} {OPERATOR}</T>
       <View style={s.links} accessibilityLabel="Legal">
-        {[['Privacy', '/privacy'], ['Terms', '/terms']].map(([label, path]) => (
+        {[['Privacy', '/privacy'], ['Terms', '/terms'], ['Child safety', '/child-safety']].map(([label, path]) => (
           <Pressable key={path} accessibilityRole="link" onPress={() => Linking.openURL(`${API_URL}${path}`)} style={s.link}>
             {({ pressed }) => <T style={[s.linkText, pressed && { color: colors.taxi }]}>{label}</T>}
           </Pressable>

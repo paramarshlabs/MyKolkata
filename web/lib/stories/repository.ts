@@ -24,6 +24,26 @@ export const storyRepository: StoryRepository = {
     const { count } = await prisma.story.deleteMany({ where: { id, authorId } })
     return count > 0
   },
+  findActive: (id, now) => prisma.story.findFirst({ where: { id, expiresAt: { gt: now } } }),
+  /* blocks and reports are one list with Ashtami date's: a person blocked is blocked everywhere */
+  async blockedBy(userId) {
+    const rows = await prisma.dateBlock.findMany({ where: { blockerUserId: userId }, select: { blockedUserId: true } })
+    return rows.map((r) => r.blockedUserId)
+  },
+  async block(blockerUserId, blockedUserId) {
+    await prisma.dateBlock.createMany({ data: [{ blockerUserId, blockedUserId }], skipDuplicates: true })
+  },
+  async report(reporterUserId, story, now) {
+    await prisma.dateReport.create({
+      data: {
+        reporterUserId,
+        reportedUserId: story.authorId ?? '',
+        reason: 'story',
+        evidence: { storyId: story.id, title: story.title, story: story.story, link: story.externalUrl },
+        createdAt: now,
+      },
+    })
+  },
 }
 
 export const storyHandlers = createStoryHandlers(storyRepository)

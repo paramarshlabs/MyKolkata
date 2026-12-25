@@ -38,7 +38,7 @@ export default function TermsPage() {
             <ul>
               <li>You need to be 18 or over to create an account. The Pujo Personality can be used without one.</li>
               <li>You sign in with Google, and you&apos;re responsible for what happens under your account. Tell us if you think someone else is using it.</li>
-              <li>You can stop using My Kolkata at any time, and ask us to delete your account by writing to {mail}.</li>
+              <li>You can stop using My Kolkata at any time, and <Link href="/delete-account">delete your account</Link> from your profile.</li>
             </ul>
           </section>
 
@@ -62,7 +62,8 @@ export default function TermsPage() {
             </ul>
             <p>
               We can remove anything that breaks these rules, and suspend or close accounts that break them. To report
-              something, write to {mail}.
+              a story, use &ldquo;Report&rdquo; on it; you can also block its writer. For anything else, write to
+              {' '}{mail}. See also our <Link href="/child-safety">child safety standards</Link>.
             </p>
           </section>
 

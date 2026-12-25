@@ -49,3 +49,5 @@ docs/datasource.md
 google_auth.json
 db/kolkata_puja_pandals.csv
 web/public/mykolkatacontent
+# Google Play service account key: upload it to EAS, never commit it
+google-service-account*.json
