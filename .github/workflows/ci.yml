@@ -4,13 +4,15 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
   group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  # Runs on main queue instead, so a deploy is never cut off halfway.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 # package-lock.json is gitignored, so these use `npm install` rather than `npm ci`.
 jobs:
@@ -35,6 +37,33 @@ jobs:
       - name: Lint
         if: ${{ !cancelled() }}
         run: npm run lint
+
+  # Deploys web/ to Vercel once its checks pass on main. Connecting the repo in
+  # Vercel needs the repo owner's account, so this uses the CLI instead.
+  # Roll back with `vercel rollback`.
+  deploy-web:
+    needs: web
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ vars.VERCEL_PROJECT_ID }}
+    steps:
+      - name: Skip without a token
+        if: env.VERCEL_TOKEN == ''
+        run: echo "::warning title=Web not deployed::Add the VERCEL_TOKEN repository secret to deploy."
+      - uses: actions/checkout@v7
+        if: env.VERCEL_TOKEN != ''
+      - uses: actions/setup-node@v7
+        if: env.VERCEL_TOKEN != ''
+        with:
+          node-version: 24
+      # From the repo root: the Vercel project's Root Directory is already web/.
+      - name: Deploy to production
+        if: env.VERCEL_TOKEN != ''
+        run: npx --yes vercel@68 deploy --prod --yes --token="$VERCEL_TOKEN"
 
   mobile:
     runs-on: ubuntu-latest
