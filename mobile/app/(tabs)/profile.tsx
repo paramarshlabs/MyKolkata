@@ -8,8 +8,10 @@ import { Sprig } from '../../components/kit/brand'
 import { Btn } from '../../components/kit/controls'
 import { T } from '../../components/kit/T'
 import { Page } from '../../components/shell/Page'
+import { api } from '../../lib/api'
 import { useAuth } from '../../lib/auth'
 import { API_URL } from '../../lib/env'
+import { supabase } from '../../lib/supabase'
 import { colors, edge, fonts, shadow } from '../../lib/theme'
 
 /*
@@ -25,6 +27,21 @@ export default function Profile() {
   const [now] = useState(() => Date.now())
   const [busy, setBusy] = useState(false)
   const [photoNote, setPhotoNote] = useState<string | null>(null)
+  const [deleting, setDeleting] = useState<'no' | 'confirm' | 'busy'>('no')
+  const [deleteError, setDeleteError] = useState<string | null>(null)
+
+  async function deleteAccount() {
+    setDeleting('busy')
+    setDeleteError(null)
+    try {
+      await api('/profile', { method: 'DELETE' })
+      /* the account is gone, so only this phone's copy of the session is left to drop */
+      await supabase.auth.signOut({ scope: 'local' })
+    } catch (e) {
+      setDeleteError(e instanceof Error ? e.message : 'Your account wasn’t deleted. Try again.')
+      setDeleting('confirm')
+    }
+  }
 
   const user = session?.user
   const meta = (user?.user_metadata ?? {}) as Record<string, string | undefined>
@@ -108,6 +125,16 @@ export default function Profile() {
               ) : null}
             </View>
             <Btn kind="secondary" label="Sign out" onPress={() => void signOut()} />
+            {deleting === 'no' ? (
+              <Btn kind="text" label="Delete account" onPress={() => setDeleting('confirm')} />
+            ) : (
+              <View style={{ gap: 16, alignItems: 'flex-start' }} accessibilityLabel="Delete your account?">
+                <T variant="caption">Delete your account? Your profile, photo, stories, dating card and saved Pujo are deleted for good. This can&apos;t be undone.</T>
+                <Btn label={deleting === 'busy' ? 'Deleting…' : 'Delete my account'} onPress={() => void deleteAccount()} disabled={deleting === 'busy'} />
+                <Btn kind="text" label="Keep it" onPress={() => setDeleting('no')} disabled={deleting === 'busy'} />
+                {deleteError ? <T variant="caption" color={colors.taxi} accessibilityRole="alert">{deleteError}</T> : null}
+              </View>
+            )}
           </View>
         </View>
       </View>

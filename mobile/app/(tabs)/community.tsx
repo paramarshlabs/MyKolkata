@@ -169,6 +169,7 @@ export default function Community() {
                   story={story}
                   onSaved={(saved) => setStories((current) => (current ?? []).map((x) => (x.id === saved.id ? saved : x)))}
                   onDeleted={(id) => setStories((current) => (current ?? []).filter((x) => x.id !== id))}
+                  onBlocked={() => void load()}
                 />
               ))}
             </View>

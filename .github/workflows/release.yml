@@ -2,6 +2,7 @@ name: Release
 
 # Run by hand: Actions → Release → Run workflow (or `gh workflow run release.yml -f version=1.0.1`).
 # Builds the Android APK and publishes it, with its SHA-256 checksum, as a GitHub release.
+# It can also build the .aab for Google Play and send it to the internal track (docs/play-store.md).
 # The web app is not part of this: Vercel deploys it.
 on:
   workflow_dispatch:
@@ -13,6 +14,11 @@ on:
         description: "Mark as a pre-release"
         type: boolean
         default: false
+      play:
+        description: "Google Play: none, build the .aab, or build and submit it to internal testing"
+        type: choice
+        options: [none, bundle, submit]
+        default: none
 
 permissions:
   contents: write
@@ -24,7 +30,7 @@ concurrency:
 jobs:
   android:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 90
     env:
       VERSION: ${{ inputs.version }}
     steps:
@@ -75,13 +81,20 @@ jobs:
           EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
         run: npx --yes eas-cli@28 build --platform android --profile preview --local --non-interactive --output "$RUNNER_TEMP/MyKolkata-v$VERSION.apk"
 
-      - name: Verify the APK and write its checksum
+      - name: Build the Play bundle
+        if: inputs.play != 'none'
+        working-directory: mobile
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: npx --yes eas-cli@28 build --platform android --profile production --local --non-interactive --output "$RUNNER_TEMP/MyKolkata-v$VERSION.aab"
+
+      - name: Verify the APK and write the checksums
         working-directory: ${{ runner.temp }}
         run: |
           build_tools=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
           "$build_tools/apksigner" verify --print-certs "MyKolkata-v$VERSION.apk"
           "$build_tools/aapt2" dump badging "MyKolkata-v$VERSION.apk" | grep -F "versionName='$VERSION'"
-          sha256sum "MyKolkata-v$VERSION.apk" > SHA256SUMS.txt
+          sha256sum MyKolkata-v"$VERSION".a?? > SHA256SUMS.txt
           cat SHA256SUMS.txt
 
       - name: Publish the release
@@ -90,6 +103,14 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PRERELEASE: ${{ inputs.prerelease }}
         run: |
-          gh release create "v$VERSION" "MyKolkata-v$VERSION.apk" SHA256SUMS.txt \
+          gh release create "v$VERSION" MyKolkata-v"$VERSION".a?? SHA256SUMS.txt \
             --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" \
             --title "MyKolkata v$VERSION" --generate-notes --prerelease="$PRERELEASE"
+
+      # Needs a Google service account key stored with EAS. Uploads as a draft; you roll it out in Play Console.
+      - name: Submit to Google Play
+        if: inputs.play == 'submit'
+        working-directory: mobile
+        env:
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+        run: npx --yes eas-cli@28 submit --platform android --profile production --path "$RUNNER_TEMP/MyKolkata-v$VERSION.aab" --non-interactive

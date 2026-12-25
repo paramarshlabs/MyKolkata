@@ -20,6 +20,7 @@ export const FEED_LIMIT = 100
    it holds across server instances), and edits per author per hour */
 export const POSTS_PER_HOUR = 5
 export const EDITS_PER_HOUR = 30
+export const REPORTS_PER_HOUR = 10
 const HOUR_MS = 60 * 60 * 1000
 
 export type StoryRecord = {
@@ -56,6 +57,13 @@ export interface StoryRepository {
   updateOwn(id: string, authorId: string, now: Date, data: Input & { editedAt: Date }): Promise<StoryRecord | null>
   /* the author's own story: false when there is no such story */
   deleteOwn(id: string, authorId: string): Promise<boolean>
+  /* a story still on the wall, whoever wrote it */
+  findActive(id: string, now: Date): Promise<StoryRecord | null>
+  /* the writers this person has blocked */
+  blockedBy(userId: string): Promise<string[]>
+  block(blockerUserId: string, blockedUserId: string): Promise<void>
+  /* kept for a person to review, with the words as they were: the story itself is gone in a day */
+  report(reporterUserId: string, story: StoryRecord, now: Date): Promise<void>
 }
 
 export type Input = { title: string; story: string; externalUrl: string | null }
@@ -122,14 +130,23 @@ const tooMany = (message: string, retryAfterSeconds: number) => NextResponse.jso
 
 export function createStoryHandlers(repository: StoryRepository, clock: () => Date = () => new Date()) {
   const editLimit = createRateLimiter({ limit: EDITS_PER_HOUR, windowMs: HOUR_MS })
+  const reportLimit = createRateLimiter({ limit: REPORTS_PER_HOUR, windowMs: HOUR_MS })
+
+  /* someone else's live story, for reporting or blocking its writer */
+  async function othersStory(userId: string, id: string, now: Date) {
+    const row = await repository.findActive(id, now)
+    return row && row.authorId !== userId ? row : null
+  }
+  const gone = () => NextResponse.json({ message: 'That story is gone.' }, { status: 404, headers: NO_STORE })
 
   return {
     async GET(viewerId: string | null = null) {
       try {
         const now = clock()
         const rows = await repository.listActive(now, FEED_LIMIT)
+        const blocked = new Set(viewerId ? await repository.blockedBy(viewerId) : [])
         /* the query already excludes expired stories; this makes sure of it */
-        const stories = rows.filter((row) => new Date(row.expiresAt) > now).map((row) => toPublicStory(row, viewerId))
+        const stories = rows.filter((row) => new Date(row.expiresAt) > now && !(row.authorId && blocked.has(row.authorId))).map((row) => toPublicStory(row, viewerId))
         return NextResponse.json({ stories }, { headers: NO_STORE })
       } catch (err) {
         return serverError(err)
@@ -185,6 +202,36 @@ export function createStoryHandlers(repository: StoryRepository, clock: () => Da
         /* someone else's story, a gone one and an expired one all look the same from outside */
         if (!row) return NextResponse.json({ message: 'That story is gone, or it isn’t yours to edit.' }, { status: 404, headers: NO_STORE })
         return NextResponse.json({ story: toPublicStory(row, userId) }, { headers: NO_STORE })
+      } catch (err) {
+        return serverError(err)
+      }
+    },
+
+    async REPORT(userId: string | null, id: string) {
+      if (!userId) return NextResponse.json({ message: 'Sign in to report a story' }, { status: 401, headers: NO_STORE })
+      const now = clock()
+      const limited = reportLimit(userId, now.getTime())
+      if (!limited.ok) return tooMany('That’s a lot of reports. Try again in a little while.', limited.retryAfterSeconds)
+
+      try {
+        const row = await othersStory(userId, id, now)
+        if (!row) return gone()
+        await repository.report(userId, row, now)
+        return new NextResponse(null, { status: 204, headers: NO_STORE })
+      } catch (err) {
+        return serverError(err)
+      }
+    },
+
+    /* the writer's stories stop showing to this person; the writer isn't told */
+    async BLOCK(userId: string | null, id: string) {
+      if (!userId) return NextResponse.json({ message: 'Sign in to block a writer' }, { status: 401, headers: NO_STORE })
+
+      try {
+        const row = await othersStory(userId, id, clock())
+        if (!row?.authorId) return gone()
+        await repository.block(userId, row.authorId)
+        return new NextResponse(null, { status: 204, headers: NO_STORE })
       } catch (err) {
         return serverError(err)
       }

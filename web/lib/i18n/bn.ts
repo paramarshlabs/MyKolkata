@@ -1164,4 +1164,15 @@ export const BN: Record<string, string> = {
   'try again': 'আবার চেষ্টা করুন',
   'Your date of birth, to check you are 18 or over. We store the date, never show it to anyone, and show others only your age. If you are under 18, nothing you type is saved.':
     'আপনার জন্মতারিখ, আপনার বয়স ১৮ বা তার বেশি কিনা দেখতে। আমরা তারিখ রাখি, কাউকে দেখাই না, অন্যদের শুধু বয়স দেখাই। ১৮-র কম হলে আপনি যা লেখেন কিছুই সেভ হয় না।',
+  /* reporting, blocking and deleting an account */
+  'Report': 'রিপোর্ট',
+  'Block writer': 'লেখককে ব্লক করুন',
+  'Reported. A person will look at it.': 'রিপোর্ট করা হয়েছে। একজন এটি দেখবেন।',
+  'Block this writer? You won\'t see their stories again, and they won\'t be told.': 'এই লেখককে ব্লক করবেন? তাঁর গল্প আর দেখবেন না, তাঁকে জানানো হবে না।',
+  'Delete account': 'অ্যাকাউন্ট মুছুন',
+  'Delete my account': 'আমার অ্যাকাউন্ট মুছুন',
+  'Deleting…': 'মোছা হচ্ছে…',
+  'Child safety': 'শিশু সুরক্ষা',
+  'Delete your account? Your profile, photo, stories, dating card and saved Pujo are deleted for good. This can\'t be undone.':
+    'অ্যাকাউন্ট মুছবেন? আপনার প্রোফাইল, ছবি, গল্প, ডেটিং কার্ড আর সেভ করা পুজো চিরতরে মুছে যাবে। এটা আর ফেরানো যাবে না।',
 }

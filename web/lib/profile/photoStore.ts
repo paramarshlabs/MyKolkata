@@ -129,3 +129,11 @@ export async function removePhoto(userId: string | null): Promise<Response> {
     return say('That didn’t go through. Try again.', 500)
   }
 }
+
+/* For account deletion: unlike removePhoto, a photo left behind is a failure. */
+export async function purgePhoto(userId: string): Promise<void> {
+  const { custom } = await account(userId)
+  if (!custom) return
+  const { error } = await admin().storage.from(BUCKET).remove([custom])
+  if (error) throw error
+}

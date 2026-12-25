@@ -53,15 +53,18 @@ function blankField(draft: Draft): { field: 'title' | 'content'; message: string
 
 /* One story on the wall. Its author can edit it in place or delete it; an edit
    never moves the 24 hours, which run from the first post. */
-function StoryCard({ story, onSaved, onDeleted }: {
+function StoryCard({ story, onSaved, onDeleted, onBlocked }: {
   story: PublicStory
   onSaved: (story: PublicStory) => void
   onDeleted: (id: string) => void
+  onBlocked: () => void
 }) {
   const [mode, setMode] = useState<'view' | 'edit' | 'confirm'>('view')
   const [draft, setDraft] = useState<Draft>({ title: story.title, content: story.story, link: story.externalUrl ?? '' })
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [blocking, setBlocking] = useState(false)
+  const [reported, setReported] = useState(false)
   const idPrefix = `story-${story.id}`
 
   const switchTo = (next: typeof mode) => {
@@ -110,6 +113,26 @@ function StoryCard({ story, onSaved, onDeleted }: {
       onDeleted(story.id)
     } catch (err) {
       setError((err as Error).message)
+      setBusy(false)
+    }
+  }
+
+  /* someone else's story: put it in front of a person, or stop seeing its writer */
+  const flag = async (action: 'report' | 'block') => {
+    setBusy(true)
+    setError(null)
+    try {
+      const res = await fetch(`/api/stories/${encodeURIComponent(story.id)}/${action}`, { method: 'POST' })
+      /* gone already: nothing left to do about it */
+      if (!res.ok && res.status !== 404) {
+        const data = await res.json().catch(() => ({}))
+        throw new Error(data.message || 'That didn’t go through. Try again.')
+      }
+      if (action === 'block') onBlocked()
+      else setReported(true)
+    } catch (err) {
+      setError((err as Error).message)
+    } finally {
       setBusy(false)
     }
   }
@@ -193,6 +216,22 @@ function StoryCard({ story, onSaved, onDeleted }: {
           <button type="button" className="mk-btn mk-btn--text" onClick={() => switchTo('confirm')}>Delete</button>
         </div>
       ))}
+      {!story.mine && (blocking ? (
+        <div className={styles.storyConfirm} role="group" aria-label="Block this writer?">
+          <p className="mk-caption">Block this writer? You won&apos;t see their stories again, and they won&apos;t be told.</p>
+          <div className={styles.storyActions}>
+            <button type="button" className="mk-btn mk-btn--primary" onClick={() => void flag('block')} disabled={busy}>Block writer</button>
+            <button type="button" className="mk-btn mk-btn--text" onClick={() => setBlocking(false)} disabled={busy}>Cancel</button>
+          </div>
+        </div>
+      ) : (
+        <div className={styles.storyActions}>
+          {reported
+            ? <p className="mk-caption" role="status">Reported. A person will look at it.</p>
+            : <button type="button" className="mk-btn mk-btn--text" onClick={() => void flag('report')} disabled={busy}>Report</button>}
+          <button type="button" className="mk-btn mk-btn--text" onClick={() => setBlocking(true)}>Block writer</button>
+        </div>
+      ))}
       {error && <p className={`mk-caption ${styles.formError}`} role="alert">{error}</p>}
     </article>
   )
@@ -209,6 +248,8 @@ function Contribute() {
   const [stories, setStories] = useState<PublicStory[]>([])
   const [storiesLoading, setStoriesLoading] = useState(true)
   const [storiesFailed, setStoriesFailed] = useState(false)
+  /* bumped to fetch the wall again, after blocking someone */
+  const [wallVersion, setWallVersion] = useState(0)
   const [submitting, setSubmitting] = useState(false)
   const [submitError, setSubmitError] = useState<string | null>(null)
   /* ticks each minute so a story leaves the wall the moment it expires */
@@ -261,7 +302,7 @@ function Contribute() {
       document.removeEventListener('visibilitychange', onVisible)
       clearInterval(tick)
     }
-  }, [])
+  }, [wallVersion])
 
   const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -413,6 +454,7 @@ function Contribute() {
                     story={story}
                     onSaved={(saved) => setStories((current) => current.map((s) => (s.id === saved.id ? saved : s)))}
                     onDeleted={(id) => setStories((current) => current.filter((s) => s.id !== id))}
+                    onBlocked={() => setWallVersion((v) => v + 1)}
                   />
                 </li>
               ))}

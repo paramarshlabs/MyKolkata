@@ -10,7 +10,7 @@ export const SITE_DESCRIPTION = 'A city, shot like a film. Paras, pandals, food 
 export const OPERATOR = 'Paramarsh Labs'
 export const CONTACT_EMAIL = 'paramarshlabs@gmail.com'
 /* the date the Privacy Policy and Terms last changed; bump it with them */
-export const LEGAL_UPDATED = '2026-09-29'
+export const LEGAL_UPDATED = '2026-12-26'
 
 /* app/opengraph-image.tsx. Named here because a page that sets openGraph no
    longer inherits the root's file-based image. A route with an

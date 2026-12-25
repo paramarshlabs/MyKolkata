@@ -19,6 +19,7 @@ export function SiteFooter() {
           <ul className="mk-footer-links">
             <li><Link href="/privacy">Privacy</Link></li>
             <li><Link href="/terms">Terms</Link></li>
+            <li><Link href="/child-safety">Child safety</Link></li>
             <li><CookieSettingsButton /></li>
           </ul>
         </nav>
