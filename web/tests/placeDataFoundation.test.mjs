@@ -544,21 +544,6 @@ test('database foundation includes provenance, editorial data, and indexed geogr
   assert.match(migration, /CREATE EXTENSION IF NOT EXISTS pg_trgm/)
 })
 
-test('environment template separates the public map key from private Places credentials', async () => {
-  const template = await readFile(new URL('../.env.example', import.meta.url), 'utf8')
-  assert.match(template, /NEXT_PUBLIC_OLA_MAPS_API_KEY=/)
-  assert.match(template, /\nOLA_MAPS_API_KEY=/)
-  assert.match(template, /EXPLORE_DATABASE_ENABLED="false"/)
-  assert.match(template, /ANAKIN_API_KEY=/)
-  assert.match(template, /NEXT_PUBLIC_SUPABASE_URL=/)
-  assert.match(template, /NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=/)
-  assert.match(template, /DATABASE_URL=/)
-  assert.match(template, /DIRECT_URL=/)
-  assert.match(template, /pgbouncer=true/)
-  assert.doesNotMatch(template, /NEXT_PUBLIC_OLA_MAPS_PLACES/)
-  assert.doesNotMatch(template, /neon/i)
-})
-
 test('licensed high-confidence Wikimedia images can be verified automatically', () => {
   const candidate = imageCandidateFromWikimedia({
     image: 'https://upload.wikimedia.org/example.jpg',

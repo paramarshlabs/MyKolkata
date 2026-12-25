@@ -52,7 +52,7 @@ export default async function AboutCreator() {
             </p>
           </section>
           <section>
-            <h2 className="mk-h3">Built with ❤️ by Paramarsh Labs</h2>
+            <h2 className="mk-h3">Built with love by Paramarsh Labs</h2>
             {contributors.length > 0 ? (
               <ul style={{ listStyle: 'none', margin: '20px 0 0', padding: 0, display: 'grid', gap: 12 }}>
                 {contributors.map((person) => (

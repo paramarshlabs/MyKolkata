@@ -409,7 +409,7 @@ export default function BrandKit() {
                 <code className="inline-code">#B38F6F</code> went muddy against Obsidian — it read as
                 dust rather than warmth, and it dragged every caption down with it. Muted text is now
                 <strong className="strong"> Ash</strong> <code className="inline-code">#AFA2A0</code>,
-                a warm rose-grey that keeps the palette's temperature without the tan cast. Warm Sand
+                a warm rose-grey that keeps the palette&apos;s temperature without the tan cast. Warm Sand
                 survives only in photography and illustration, where a real surface carries it.
               </p>
             </div>
@@ -617,7 +617,7 @@ export default function BrandKit() {
           </div>
           <p className="note">
             A Pearl body with one accent. That accent is Crimson, except where the object itself is
-            yellow — the diya's flame, the mukut's gems, the coconut's band — which is where Taxi
+            yellow — the diya&apos;s flame, the mukut&apos;s gems, the coconut&apos;s band — which is where Taxi
             Yellow lives. Never smaller than 40px, never outlined, never a third colour, and never
             used where a UI icon belongs. On paper the Pearl becomes Obsidian.
           </p>
@@ -783,7 +783,7 @@ export default function BrandKit() {
           </div>
 
           <h3 className="h3 sub">Navigation and search</h3>
-          <p className="body measure">The bar at the top of this page is the component. Three notches cut from a Pearl bezel — the lockup, the sections, search — joined to the frame by concave wings so they read as part of the screen's edge, not as a bar laid over it.</p>
+          <p className="body measure">The bar at the top of this page is the component. Three notches cut from a Pearl bezel — the lockup, the sections, search — joined to the frame by concave wings so they read as part of the screen&apos;s edge, not as a bar laid over it.</p>
           <div className="nav-spec">
             <dl className="spec">
               <div><dt>Bezel</dt><dd>8px Pearl frame, 16px inner radius. Notches are 40px (outer) and 44px (centre) with a 24px bottom radius.</dd></div>
@@ -818,7 +818,7 @@ export default function BrandKit() {
                 <li>Kumortuli, where the goddess is built</li>
                 <li>Save this place → Saved</li>
                 <li>Nothing saved yet. Start with a pandal near you.</li>
-                <li>That address didn't match. Try a landmark or a metro station.</li>
+                <li>That address didn&apos;t match. Try a landmark or a metro station.</li>
                 <li>Bagbazar Sarbojanin, since 1919. Free entry, busiest after 8pm.</li>
               </ul>
             </div>

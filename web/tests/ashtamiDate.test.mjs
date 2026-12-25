@@ -966,7 +966,7 @@ test('the pages are server components that sign you in, and the clients are real
   for (const page of pages) {
     const source = await read(page)
     assert.doesNotMatch(source, /^['"]use client['"]/m, page)
-    assert.match(source, /await requireUser\(\)/, page)
+    assert.match(source, /await requireUser\(/, page)
   }
   const clients = [
     ...(await walk('app/(main)/experience/swipe/')).filter((f) => f.endsWith('Client.tsx')).map((f) => `app/(main)/experience/swipe/${f}`),

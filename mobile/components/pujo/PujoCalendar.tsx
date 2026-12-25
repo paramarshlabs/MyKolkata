@@ -64,7 +64,7 @@ export function PujoCalendar({ active, onChange }: { active: number; onChange: (
       </ScrollView>
 
       <View key={day.en} style={s.panel}>
-        <T noBn style={s.eyebrow}>{`${formatPujoDay(day)} · ${day.en}`.toUpperCase()}</T>
+        <T noBn style={s.eyebrow}>{`${formatPujoDay(day)} · ${day.en}`}</T>
         {sittings.length > 0 ? (
           sittings.map((sitting, n) => (
             <View key={sitting.iso} style={n > 0 && { marginTop: 24 }}>
@@ -75,7 +75,7 @@ export function PujoCalendar({ active, onChange }: { active: number; onChange: (
                   <View key={m.name} style={s.moment}>
                     {m.key ? <View style={s.ring}><View style={[s.dotInner, { backgroundColor: colors.taxi }]} /></View> : <View style={s.dot} />}
                     <View style={s.momentRow}>
-                      <T style={[s.name, m.key && s.nameKey]}>{m.key ? m.name.toUpperCase() : m.name}</T>
+                      <T style={[s.name, m.key && s.nameKey]}>{m.name}</T>
                       {m.time ? <T noBn style={[s.time, m.key && { color: colors.taxi }]}>{m.time}</T> : null}
                     </View>
                     {m.note ? <T style={s.note}>{m.note}</T> : null}
@@ -99,7 +99,7 @@ const s = StyleSheet.create({
   dayDate: { fontFamily: fonts.text, fontSize: 13, lineHeight: 18, color: colors.ash },
   bar: { position: 'absolute', left: 0, bottom: -1, height: 2, borderRadius: 2, backgroundColor: colors.taxi },
   panel: { paddingTop: 24 },
-  eyebrow: { marginBottom: 16, fontFamily: fonts.text, fontSize: 11, lineHeight: 16, letterSpacing: 1.54, color: colors.taxi },
+  eyebrow: { marginBottom: 16, fontFamily: fonts.text, fontSize: 11, lineHeight: 16, letterSpacing: 0.44, color: colors.taxi },
   date: { marginBottom: 12, fontFamily: fonts.text, fontSize: 13, letterSpacing: 0.52, color: colors.pearl },
   /* a timeline: a hairline down the left, a dot at each moment */
   moments: { paddingLeft: 24, borderLeftWidth: 1, borderLeftColor: 'rgba(242,241,237,0.14)', gap: 16 },
@@ -110,7 +110,7 @@ const s = StyleSheet.create({
   ring: { position: 'absolute', left: -24 - 7.5, top: 4, width: 14, height: 14, borderRadius: 7, backgroundColor: 'rgba(242,179,61,0.18)', alignItems: 'center', justifyContent: 'center' },
   dotInner: { width: 6, height: 6, borderRadius: 3 },
   name: { flex: 1, fontFamily: fonts.text, fontSize: 15, lineHeight: 22.5, color: colors.pearl },
-  nameKey: { fontSize: 13, letterSpacing: 1.56, color: colors.white },
+  nameKey: { fontSize: 13, letterSpacing: 0.26, color: colors.white },
   time: { fontFamily: fonts.text, fontSize: 14, lineHeight: 21, color: colors.ash, fontVariant: ['tabular-nums'] },
   note: { fontFamily: fonts.text, fontSize: 13, lineHeight: 19.5, color: colors.ash },
   coming: { fontFamily: fonts.text, fontSize: 14, lineHeight: 22.4, color: colors.ash },

@@ -198,7 +198,9 @@ export function CloudShader({
 }: CloudShaderProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const paramsRef = useRef({ speed, count, cloudColor, skyTopColor, skyBottomColor })
-  paramsRef.current = { speed, count, cloudColor, skyTopColor, skyBottomColor }
+  useEffect(() => {
+    paramsRef.current = { speed, count, cloudColor, skyTopColor, skyBottomColor }
+  })
 
   useEffect(() => {
     const canvas = canvasRef.current

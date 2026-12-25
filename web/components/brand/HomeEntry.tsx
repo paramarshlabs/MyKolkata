@@ -67,7 +67,9 @@ export function HomeEntry() {
       markSeen()
       return
     }
-    setShow(true)
+    /* a frame later: the server render and the first client one must agree */
+    const frame = requestAnimationFrame(() => setShow(true))
+    return () => cancelAnimationFrame(frame)
   }, [])
 
   useEffect(() => {
