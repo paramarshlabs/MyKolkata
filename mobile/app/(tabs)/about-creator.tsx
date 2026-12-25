@@ -50,7 +50,7 @@ export default function AboutCreator() {
             </T>
           </View>
           <View>
-            <T variant="h3">Built with ❤️ by Paramarsh Labs</T>
+            <T variant="h3">Built with love by Paramarsh Labs</T>
             {contributors.length > 0 ? (
               <View style={s.people}>
                 {contributors.map((person) => (

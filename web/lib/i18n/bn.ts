@@ -30,7 +30,7 @@ export const BN: Record<string, string> = {
   'Terms of Use': 'ব্যবহারের শর্তাবলি',
   'Cookie settings': 'কুকি সেটিংস',
   'Company': 'প্রতিষ্ঠান',
-  'Built with ❤️ by Paramarsh Labs': 'Paramarsh Labs-এর ভালোবাসায় তৈরি ❤️',
+  'Built with love by Paramarsh Labs': 'Paramarsh Labs-এর ভালোবাসায় তৈরি',
   'Close': 'বন্ধ করুন',
   'Cancel': 'বাতিল',
   'Delete': 'মুছে দিন',

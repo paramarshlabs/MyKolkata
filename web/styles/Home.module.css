@@ -270,7 +270,7 @@
 @property --gram-fade { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
 .gramRow {
   --gram-fade: 16%;
-  mask-image: linear-gradient(to right, #000 calc(100% - var(--gram-fade)), rgba(0, 0, 0, 0.2));
+  mask-image: linear-gradient(to right, black calc(100% - var(--gram-fade)), rgba(0, 0, 0, 0.2));
 }
 @supports (animation-timeline: scroll()) {
   .gramRow { animation: gramFade linear both; animation-timeline: scroll(self inline); }

@@ -57,7 +57,7 @@
 
 .eyebrow {
   margin: 0 0 var(--mk-4);
-  font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
+  font-size: 11px; letter-spacing: 0.04em;
   color: var(--mk-taxi);
 }
 
@@ -90,7 +90,7 @@
 
 /* the day's one unmissable moment */
 .key::before { background: var(--mk-taxi); box-shadow: 0 0 0 4px rgba(242, 179, 61, 0.18); }
-.key .name { font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mk-white); }
+.key .name { font-size: 13px; letter-spacing: 0.02em; color: var(--mk-white); }
 .key .time { color: var(--mk-taxi); }
 
 .coming { margin: 0; font-size: 14px; line-height: 1.6; color: var(--mk-ash); }
